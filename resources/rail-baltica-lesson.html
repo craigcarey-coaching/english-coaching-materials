@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rail Baltica Lesson</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@500;700;800&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, adult, discussion-first; a seminar handout, not a quiz
+   IDEA: a railway route map: each lesson stage is a station on the line, Tallinn to Poland
+   PICTURE: the route strip in the header, which is also the page navigation; a to-scale gauge comparison
+   COLOUR and TYPE: pine-forest field, Baltic-amber accent, sea-glass panels; Overpass (road and rail signage) + Source Sans 3
+   LAYOUT: full-width bands; cards in a wrapping grid; stacks to one column under 600px */
+:root{color-scheme:light dark;
+--bg:light-dark(#f7f8f6,#0f1a17);--ink:light-dark(#14211d,#e8eeeb);--muted:light-dark(#4d5e58,#9fb2ab);
+--pine:light-dark(#1f3b33,#14302a);--amber:#e3a13a;--amberInk:light-dark(#8a5a12,#f0bd6a);
+--sea:light-dark(#e4ece9,#182824);--card:light-dark(#ffffff,#13221e);--line:light-dark(#cbd7d3,#2a3d37)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:24px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+h1,h2,h3{font-family:Overpass,system-ui,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5.5vw,52px);font-weight:800}
+h2{font-size:clamp(26px,3.4vw,34px);font-weight:800;margin-bottom:10px}
+h3{font-size:20px;font-weight:700}
+p{margin:0 0 12px;max-width:68ch}
+a{color:inherit}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.alt{background:var(--sea)}
+.lede{color:var(--muted);font-size:18px}
+.kicker{font:700 15px Overpass,sans-serif;color:var(--amberInk);margin-bottom:6px}
+
+/* hero */
+.hero{background:var(--pine);color:#f2f5f3;padding-bottom:clamp(36px,5vw,64px)}
+.hero .lede{color:#c9d8d2;margin-top:12px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;font-size:15px;color:#c9d8d2}
+.meta a{color:#fff;font-weight:600}
+.route{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));position:relative}
+.route::before{content:"";position:absolute;left:7%;right:7%;top:15px;height:6px;border-radius:3px;background:var(--amber)}
+.route li{position:relative;text-align:center;padding:0 4px}
+.route a{display:block;text-decoration:none;padding-bottom:4px;border-radius:8px}
+.route a:focus-visible{outline:3px solid var(--amber);outline-offset:4px}
+.dot{display:block;width:36px;height:36px;margin:0 auto 10px;border-radius:50%;background:var(--pine);border:6px solid var(--amber);position:relative;transition:transform .2s}
+.route a:hover .dot{transform:scale(1.15)}
+.city{display:block;font:800 16px Overpass,sans-serif;color:#fff}
+.stage{display:block;font-size:14px;color:#c9d8d2;line-height:1.3}
+.branch .dot{border-style:dashed}
+@media(max-width:600px){
+ .route{grid-template-columns:1fr;gap:6px}
+ .route::before{left:15px;right:auto;top:10px;bottom:10px;width:6px;height:auto}
+ .route li{text-align:left;padding:0}
+ .route a{display:grid;grid-template-columns:36px 1fr;column-gap:14px;align-items:center;min-height:44px}
+ .dot{margin:0;grid-row:span 2}
+}
+
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.q{margin:0;padding-left:20px}.q li{margin-bottom:10px}
+.frames{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.frames span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:15px}
+
+/* facts */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px;margin-top:18px}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.fact b{display:block;font:800 clamp(26px,3vw,32px)/1.1 Overpass,sans-serif;white-space:nowrap}
+.fact span{font-size:15px;color:var(--muted)}
+.gauge{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.grow{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:center;margin-top:12px}
+.track{height:26px;border-left:6px solid var(--ink);border-right:6px solid var(--ink);background:repeating-linear-gradient(90deg,transparent 0 22px,var(--line) 22px 30px);position:relative}
+.track::before,.track::after{content:"";position:absolute;left:0;right:0;height:3px;background:var(--ink)}
+.track::before{top:4px}.track::after{bottom:4px}
+.track.ru{width:100%}.track.eu{width:94.4%;border-color:var(--amber)}
+.grow small{display:block;color:var(--muted);font-size:14px}
+@media(max-width:600px){.grow{grid-template-columns:1fr;gap:4px}}
+
+/* segments */
+.seg{display:flex;flex-direction:column;gap:10px}
+.seg .when{font-size:14px;color:var(--muted)}
+.listen{display:flex;flex-wrap:wrap;gap:6px}
+.listen em{font-style:normal;background:var(--sea);border-radius:6px;padding:2px 10px;font-weight:600;font-size:15px}
+.task{border-top:1px solid var(--line);padding-top:10px;margin-top:auto}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;background:var(--pine);color:#fff;font:700 16px Overpass,sans-serif;text-decoration:none;border:0;cursor:pointer;align-self:flex-start}
+.btn:focus-visible,.reveal:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+
+/* update */
+.upd{border-left:6px solid var(--amber);padding-left:18px}
+.compare{margin-top:14px}
+.bar{display:grid;grid-template-columns:170px 1fr;gap:12px;align-items:center;margin:8px 0}
+.bar div{height:28px;border-radius:6px;background:var(--line);position:relative}
+.bar div i{display:block;height:100%;border-radius:6px;background:var(--pine)}
+.bar div i.hot{background:var(--amber)}
+.bar span{font-size:15px}
+.bar b{white-space:nowrap}
+@media(max-width:600px){.bar{grid-template-columns:1fr;gap:2px}}
+
+/* expressions */
+.ex h3{font-size:22px}
+.ex .ctx{font-size:15px;color:var(--muted);margin:6px 0 8px}
+.reveal{min-height:44px;width:100%;margin-top:6px;border:1.5px dashed var(--line);background:transparent;color:var(--ink);border-radius:10px;font:600 16px "Source Sans 3",sans-serif;cursor:pointer}
+.ladder{display:grid;gap:8px;margin-top:10px}
+.ladder div{display:grid;grid-template-columns:96px 1fr;gap:8px;font-size:16px}
+.ladder dt{font-weight:600;color:var(--muted);font-size:14px;padding-top:2px}
+.ladder dd{margin:0}
+.warn{background:var(--sea);border-radius:8px;padding:8px 12px;font-size:15px;margin-top:10px}
+[hidden]{display:none!important}
+.shift{display:grid;gap:12px;margin-top:16px}
+.shift .card p{margin:0}
+.shift .model{margin-top:8px;font-weight:600;color:var(--amberInk)}
+.final{background:var(--pine);color:#f2f5f3}
+.final .card{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.18)}
+.foot{font-size:14px;color:#c9d8d2;margin-top:24px}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+ <div class="wrap">
+  <h1>Rail Baltica: redrawing the map</h1>
+  <p class="lede">An 870 km railway linking Tallinn, Riga and Vilnius to Poland and the rest of Europe. Its builders call it the biggest infrastructure project in the region for a century. Use this page to discuss it, watch three short parts of the video, and borrow its language.</p>
+  <div class="meta">
+   <span>Video: <a href="https://www.youtube.com/watch?v=spQ4v0Y2FfM" target="_blank" rel="noopener">Europe's Megaproject to Replace Russian Railways ↗</a></span>
+   <span>The B1M · April 2024</span>
+  </div>
+  <ol class="route" aria-label="Lesson route">
+   <li><a href="#warm-up"><span class="dot"></span><span class="city">Tallinn</span><span class="stage">Warm-up</span></a></li>
+   <li><a href="#glance"><span class="dot"></span><span class="city">Pärnu</span><span class="stage">The line at a glance</span></a></li>
+   <li><a href="#watch"><span class="dot"></span><span class="city">Riga</span><span class="stage">Watch</span></a></li>
+   <li><a href="#since"><span class="dot"></span><span class="city">Panevėžys</span><span class="stage">Since the video</span></a></li>
+   <li><a href="#language"><span class="dot"></span><span class="city">Kaunas</span><span class="stage">Language</span></a></li>
+   <li class="branch"><a href="#register"><span class="dot"></span><span class="city">Vilnius</span><span class="stage">Register practice</span></a></li>
+   <li><a href="#take"><span class="dot"></span><span class="city">Poland</span><span class="stage">Your take</span></a></li>
+  </ol>
+ </div>
+</header>
+
+<section class="band" id="warm-up">
+ <div class="wrap">
+  <div class="kicker">Tallinn · Before you watch</div>
+  <h2>What do you already know, and what do you think?</h2>
+  <div class="grid">
+   <div class="card">
+    <h3>First impressions</h3>
+    <ol class="q">
+     <li>What have you heard or read about Rail Baltica? Have you seen any of the construction yourself?</li>
+     <li>Your first reaction: is it a vital investment, a political symbol, or an expensive mistake? Could it be all three?</li>
+     <li>Who do you think benefits most: travellers, businesses, the military, or the EU as a whole?</li>
+    </ol>
+   </div>
+   <div class="card">
+    <h3>Going deeper: what does "connectivity" mean?</h3>
+    <ol class="q">
+     <li>Most of the old Baltic railways run east to west, not north to south. What does the direction of a railway tell you about who drew the map?</li>
+     <li>For someone in Tallinn, Riga or Vilnius, is connectivity mainly about trade, security, identity, or freedom of movement?</li>
+     <li>Can being connected also create dependence? Think about energy, roads or data cables.</li>
+     <li>If a fast, direct train linked your city to Warsaw or Berlin, what would actually change in your life?</li>
+     <li>Is a railway ever "just a railway"?</li>
+    </ol>
+   </div>
+  </div>
+  <p style="margin-top:18px"><b>Phrases for giving an opinion</b></p>
+  <div class="frames">
+   <span>On the face of it … but …</span><span>What strikes me is …</span><span>It's less about X than about Y.</span><span>I'd go as far as to say …</span><span>I'm in two minds about …</span><span>That cuts both ways.</span>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="glance">
+ <div class="wrap">
+  <div class="kicker">Pärnu · Key facts from the video</div>
+  <h2>The line at a glance</h2>
+  <div class="facts">
+   <div class="fact"><b>870 km</b><span>Tallinn to the Polish border: 213 km Estonia, 265 km Latvia, 392 km Lithuania</span></div>
+   <div class="fact"><b>249 km/h</b><span>top speed for passenger trains</span></div>
+   <div class="fact"><b>120 km/h</b><span>for freight trains, on a fully electric line</span></div>
+   <div class="fact"><b>3½ hours</b><span>roughly, between the Baltic capitals</span></div>
+   <div class="fact"><b>Up to 85%</b><span>EU funding; the three states pay the rest</span></div>
+  </div>
+  <div class="gauge">
+   <h3>Why can't trains just cross the border? The gauge.</h3>
+   <p style="margin-top:8px">Gauge is the distance between the two rails. The Baltic networks were built (and, after 1945, rebuilt) to the Russian standard, so trains from Poland cannot run on them.</p>
+   <div class="grow"><div><b>1,520 mm</b><small>Russian gauge: existing Baltic lines</small></div><div class="track ru" role="img" aria-label="Russian gauge track, 1520 millimetres"></div></div>
+   <div class="grow"><div><b>1,435 mm</b><small>European standard: Rail Baltica</small></div><div class="track eu" role="img" aria-label="European standard track, 1435 millimetres"></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="watch">
+ <div class="wrap">
+  <div class="kicker">Riga · Three short parts, 2–3 minutes each</div>
+  <h2>Watch, listen, react</h2>
+  <p class="lede">Watch each part once for the main idea. Listen out for the expressions, then do the task out loud.</p>
+  <div class="grid" id="segments"></div>
+ </div>
+</section>
+
+<section class="band alt" id="since">
+ <div class="wrap">
+  <div class="kicker">Panevėžys · The video was made in April 2024</div>
+  <h2>Since the video: the bill has grown</h2>
+  <div class="grid">
+   <div class="card upd">
+    <h3>What has changed by 2026</h3>
+    <ul class="q" style="margin-top:10px">
+     <li>In January 2026 the European Court of Auditors put the cost of the whole project at <b>€23.8 billion</b>, and the first phase alone at €15.3 billion.</li>
+     <li>The auditors also said the full line will not be finished by 2030, and there is no confirmed completion date.</li>
+     <li>By June 2026, 267 km of main line were ready for construction (43% of phase one), and the project had received over €4 billion from the EU.</li>
+     <li>Since 2022, moving troops and equipment quickly ("military mobility") has become one of the main arguments for the line.</li>
+    </ul>
+   </div>
+   <div class="card">
+    <h3>Cost estimates, then and now</h3>
+    <div class="compare">
+     <div class="bar"><span>First estimate (2017 prices) <b>€5.8 bn</b></span><div><i style="width:24.4%"></i></div></div>
+     <div class="bar"><span>Auditors, 2026: whole line <b>€23.8 bn</b></span><div><i class="hot" style="width:100%"></i></div></div>
+    </div>
+    <p style="margin-top:12px"><b>Discuss:</b> The video ends by saying the project is "worth the wait". If the cost has roughly quadrupled, is that still true? Who should pay the difference: the EU, the Baltic states, or NATO members?</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="language">
+ <div class="wrap">
+  <div class="kicker">Kaunas · Idioms and phrasal verbs from the video</div>
+  <h2>One idea, three registers</h2>
+  <p class="lede">For each expression, try to say a more formal version, a more casual version and an opposite before you reveal the suggestions.</p>
+  <div class="grid" id="expressions"></div>
+ </div>
+</section>
+
+<section class="band alt" id="register">
+ <div class="wrap">
+  <div class="kicker">Vilnius · Register practice</div>
+  <h2>Make it sound like a report</h2>
+  <p class="lede">Each sentence is something you might say to a friend. Rewrite it for a formal briefing, out loud, then compare with the model. Other versions can be just as good.</p>
+  <div class="shift" id="shift"></div>
+ </div>
+</section>
+
+<section class="band final" id="take">
+ <div class="wrap">
+  <div class="kicker" style="color:var(--amber)">Poland · End of the line</div>
+  <h2>Your take: visionary project or white elephant?</h2>
+  <div class="grid">
+   <div class="card">
+    <h3>Speak for 90 seconds</h3>
+    <p style="margin-top:8px">Give your view on Rail Baltica. Use at least three expressions from today: one formal, one casual and one opposite.</p>
+   </div>
+   <div class="card">
+    <h3>Then change sides</h3>
+    <p style="margin-top:8px">Argue the opposite for 60 seconds, as if you were writing a short note for your manager. What is the strongest point against your own view?</p>
+   </div>
+  </div>
+  <p class="foot">Facts in "Since the video" come from European Court of Auditors reporting (January 2026) and Rail Baltica progress updates (June 2026).</p>
+ </div>
+</section>
+
+<script>
+{
+const VIDEO = "https://www.youtube.com/watch?v=spQ4v0Y2FfM";
+// Start times in seconds. Leave as null to link to the start of the video.
+const SEGMENTS = [
+ {start:null, where:"Near the beginning",
+  title:"Why the map needs redrawing",
+  sum:"Why the old railways run east–west, why the gauge is different, and how the line fits into a corridor from Antwerp to Helsinki.",
+  listen:["plug a gap","put … on the map","join up"],
+  task:"Explain in two sentences, to a colleague from outside Europe, why the existing Baltic railways are not enough."},
+ {start:null, where:"In the middle",
+  title:"Building on difficult ground",
+  sum:"New stations in Tallinn, Riga and Vilnius, piles over 30 m deep at Riga airport, a former military site full of unexploded WWII munitions, and a two-level bridge for trains and cars.",
+  listen:["ramp up","dig up","double up as"],
+  task:"If you managed this project, which challenge would worry you most, and why?"},
+ {start:null, where:"In the final third",
+  title:"Brothers, cousins and a bigger bill",
+  sum:"Rising costs, the risk that the line could bypass Riga at first, and three countries with different laws, languages and mentalities trying to build one railway.",
+  listen:["the pressure is on","up and running","worth the wait"],
+  task:"An interviewee says the three countries are like brothers, and also like cousins. Is that fair? Which relationship is closer?"}
+];
+const fmt = s => Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+document.getElementById("segments").innerHTML = SEGMENTS.map((s,i)=>`
+ <article class="card seg">
+  <div class="when">Part ${i+1} · ${s.start===null ? s.where : "from "+fmt(s.start)}</div>
+  <h3>${s.title}</h3>
+  <p>${s.sum}</p>
+  <div><b style="font-size:15px">Listen for</b><div class="listen">${s.listen.map(l=>`<em>${l}</em>`).join("")}</div></div>
+  <a class="btn" href="${VIDEO}${s.start===null?"":"&t="+s.start+"s"}" target="_blank" rel="noopener">${s.start===null?"Open the video ↗":"Watch from "+fmt(s.start)+" ↗"}</a>
+  <p class="task"><b>After watching:</b> ${s.task}</p>
+ </article>`).join("");
+
+const EX = [
+ {x:"plug a gap", ctx:"The line fills a hole in Europe's high-speed network.", m:"fill something that is missing", f:"remedy a shortfall; address a deficiency", c:"fill the hole", o:"leave a gap; widen the gap"},
+ {x:"put somewhere on the map", ctx:"Since independence, the Baltic states have made themselves impossible to ignore.", m:"make a place known and important", f:"raise the international profile of", c:"make a name for itself", o:"fade into obscurity; drop off the radar"},
+ {x:"join up", ctx:"The EU wants a network that connects the whole continent.", m:"connect separate parts", f:"integrate; interconnect", c:"link up", o:"cut off; decouple (formal)"},
+ {x:"ramp up", ctx:"Construction has speeded up since 2023.", m:"increase speed or amount", f:"intensify; accelerate; scale up", c:"crank up; step up", o:"wind down; scale back"},
+ {x:"throw up (a challenge)", ctx:"A project this size creates huge problems.", m:"produce or cause, often unexpectedly", f:"give rise to; pose", c:"cause headaches", o:"iron out; resolve", w:"Careful: with no object, “throw up” means “vomit”. “The project threw up problems” is fine."},
+ {x:"dig up", ctx:"Old buried infrastructure slowed the work in Tallinn.", m:"remove from the ground", f:"excavate; unearth", c:"dig out", o:"bury; fill in", w:"Figurative use: “dig up dirt on someone” means find damaging secrets about them."},
+ {x:"double up as", ctx:"Vilnius station will also work as a bridge.", m:"have a second function", f:"serve a dual purpose as; function as", c:"do double duty as", o:"be single-purpose; be dedicated to one use"},
+ {x:"be crying out for", ctx:"The region badly needs a modern north–south link.", m:"need something very much", f:"be in urgent need of; require", c:"be desperate for; be dying for", o:"have no need for; be awash with"},
+ {x:"get someone up to speed", ctx:"A pun: high-speed rail will bring the Baltics level with the West.", m:"bring to the expected level", f:"bring into line with; bring up to standard", c:"fill someone in (for information)", o:"fall behind; lag behind"},
+ {x:"the pressure is on", ctx:"The teams must deliver on time and on budget.", m:"people expect results soon", f:"expectations are high; there is considerable pressure to deliver", c:"it's crunch time", o:"take the pressure off; there's no rush"},
+ {x:"up and running", ctx:"When will passenger trains actually run?", m:"working, in operation", f:"operational; in service", c:"good to go", o:"out of action; mothballed (formal)"},
+ {x:"worth the wait", ctx:"The video's final verdict on the delays.", m:"good enough to justify a delay", f:"justify the delay", c:"good things come to those who wait", o:"a white elephant: an expensive project nobody really needs"}
+];
+document.getElementById("expressions").innerHTML = EX.map((e,i)=>`
+ <article class="card ex">
+  <h3>${e.x}</h3>
+  <p class="ctx">${e.ctx}</p>
+  <p style="margin:0"><b>Meaning:</b> ${e.m}</p>
+  <button class="reveal" aria-expanded="false" aria-controls="ex${i}">Try first, then reveal</button>
+  <dl class="ladder" id="ex${i}" hidden>
+   <div><dt>More formal</dt><dd>${e.f}</dd></div>
+   <div><dt>More casual</dt><dd>${e.c}</dd></div>
+   <div><dt>Opposite</dt><dd>${e.o}</dd></div>
+  </dl>
+  ${e.w?`<div class="warn">${e.w}</div>`:""}
+ </article>`).join("");
+
+const SHIFT = [
+ ["They really need more cash for the Latvian bit.","The Latvian section is in urgent need of additional funding."],
+ ["Work's been cranked up big time in Lithuania.","Construction has been significantly scaled up in Lithuania."],
+ ["The bill has gone through the roof.","Costs have escalated sharply since the original estimate."],
+ ["Old stuff in the ground caused loads of headaches.","Legacy infrastructure below ground gave rise to considerable difficulties."],
+ ["Fingers crossed it's good to go by 2030.","It is hoped that the first sections will be operational by 2030."]
+];
+document.getElementById("shift").innerHTML = SHIFT.map((s,i)=>`
+ <div class="card">
+  <p>“${s[0]}”</p>
+  <button class="reveal" aria-expanded="false" aria-controls="sh${i}">Say it formally, then reveal</button>
+  <p class="model" id="sh${i}" hidden>${s[1]}</p>
+ </div>`).join("");
+
+document.addEventListener("click", ev=>{
+ const b = ev.target.closest(".reveal"); if(!b) return;
+ const t = document.getElementById(b.getAttribute("aria-controls"));
+ const open = b.getAttribute("aria-expanded")==="true";
+ if(!b.dataset.label) b.dataset.label = b.textContent;
+ t.hidden = open; b.setAttribute("aria-expanded", String(!open));
+ b.textContent = open ? b.dataset.label : "Hide";
+});
+}
+</script>
+</body>
+</html>
