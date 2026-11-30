@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feeding the mother, feeding the baby · Reading (B2–C1)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400&family=Libre+Franklin:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#120e10; --ink-2:#1f171b; --paper:#fffaf3; --cream:#f6ede0;
+    --blush:#e98fa0; --rose:#b5304d; --rose-soft:#f8dde2;
+    --gold:#c8902a; --gold-soft:#f2dfb6;
+    --text:#241c1f; --muted:#6e6064; --line:#e9dccb;
+    --ok:#2f7a55; --ok-soft:#dcefe4; --bad:#b5304d; --bad-soft:#f8dde2;
+    --display:"Bodoni Moda", "Didot", Georgia, serif;
+    --body:"Libre Franklin", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--text);font-family:var(--body);font-size:17px;line-height:1.65}
+  a{color:var(--rose)}
+  .wrap{max-width:760px;margin:0 auto;padding:0 22px}
+
+  /* Hero */
+  header.hero{background:var(--ink);color:var(--cream);padding:64px 0 56px;position:relative;overflow:hidden}
+  header.hero::after{content:"";position:absolute;inset:auto -10% -60% -10%;height:120%;
+    background:radial-gradient(closest-side, rgba(233,143,160,.22), rgba(233,143,160,0) 70%);pointer-events:none}
+  .kicker{font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:600;margin:0 0 18px}
+  h1{font-family:var(--display);font-weight:400;font-size:clamp(38px,6.4vw,62px);line-height:1.04;margin:0 0 18px;letter-spacing:-.01em}
+  h1 em{color:var(--blush);font-style:italic}
+  .dek{font-size:18px;color:#e6d9c6;max-width:560px;margin:0 0 26px}
+  .meta{display:flex;flex-wrap:wrap;gap:10px;font-size:13px;color:#cdbfae}
+  .meta span{border:1px solid rgba(242,223,182,.28);border-radius:999px;padding:4px 12px}
+  .drop{position:absolute;right:8%;top:50px;width:54px;opacity:.9}
+  @media (max-width:640px){.drop{display:none}}
+
+  /* Nav */
+  nav.toc{position:sticky;top:0;z-index:20;background:rgba(255,250,243,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  nav.toc .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px}
+  nav.toc a{flex:0 0 auto;text-decoration:none;color:var(--text);font-size:14px;font-weight:500;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:#fff}
+  nav.toc a:hover{border-color:var(--rose);color:var(--rose)}
+
+  section{padding:56px 0 8px}
+  h2{font-family:var(--display);font-weight:400;font-size:34px;line-height:1.15;margin:0 0 6px}
+  .sec-label{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--rose);font-weight:600;margin:0 0 8px}
+  .intro{color:var(--muted);margin:0 0 26px}
+
+  /* Warm-up */
+  .warmup{background:var(--cream);border-left:4px solid var(--gold);border-radius:4px 12px 12px 4px;padding:20px 24px}
+  .warmup h3{margin:0 0 8px;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
+  .warmup ol{margin:0;padding-left:20px}
+  .warmup li{margin:6px 0}
+
+  /* Reading */
+  .reading p{position:relative;margin:0 0 24px;padding-left:44px;font-size:18px;line-height:1.75}
+  .reading p::before{content:attr(data-n);position:absolute;left:0;top:2px;font-family:var(--display);font-size:22px;color:var(--blush);line-height:1}
+  .reading h3{font-family:var(--display);font-weight:400;font-size:28px;margin:0 0 22px;padding-left:44px}
+  .term{cursor:pointer;border-bottom:2px dotted var(--blush);transition:background .15s}
+  .term:hover,.term.active{background:var(--rose-soft)}
+  .tip-hint{font-size:14px;color:var(--muted);margin:-8px 0 26px;padding-left:44px}
+  .tip-hint b{border-bottom:2px dotted var(--blush);font-weight:500}
+
+  .pop{position:absolute;z-index:40;max-width:320px;background:var(--ink);color:var(--cream);border-radius:12px;padding:14px 16px 14px;
+    box-shadow:0 12px 32px rgba(18,14,16,.28);font-size:15px;line-height:1.5;display:none}
+  .pop.show{display:block}
+  .pop .pt{font-family:var(--display);font-size:21px;color:#fff}
+  .pop .pp{font-size:12px;color:var(--gold);letter-spacing:.08em;text-transform:uppercase;margin-left:6px}
+  .pop .pd{margin:6px 0 0}
+  .pop .px{margin:8px 0 0;color:#d6c8b6;font-style:italic}
+
+  /* Cover */
+  .cover{background:var(--ink);color:var(--cream);border-radius:18px;padding:34px 34px 30px;position:relative;overflow:hidden}
+  .cover::before{content:"";position:absolute;width:340px;height:340px;right:-120px;top:-120px;border-radius:50%;
+    background:radial-gradient(closest-side, rgba(200,144,42,.25), rgba(200,144,42,0))}
+  .cover h2{color:#fff}
+  .cover .sec-label{color:var(--gold)}
+  .cover p{font-size:17.5px;line-height:1.75;margin:0 0 16px;position:relative}
+  .cover .term{border-bottom-color:var(--gold)}
+  .cover .term:hover,.cover .term.active{background:rgba(242,223,182,.16)}
+  .cover .link{font-size:14px;color:#cdbfae;margin:18px 0 0}
+  .cover .link a{color:var(--gold-soft)}
+
+  /* Glossary */
+  .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px 14px;transition:border-color .2s, box-shadow .2s}
+  .card.flash{border-color:var(--rose);box-shadow:0 0 0 4px var(--rose-soft)}
+  .card .t{font-family:var(--display);font-size:22px;line-height:1.15}
+  .card .p{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);font-weight:600;margin:4px 0 8px}
+  .card .d{font-size:15px;margin:0 0 8px}
+  .card .x{font-size:14.5px;color:var(--muted);font-style:italic;margin:0}
+
+  /* Quiz */
+  .score{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--cream);border-radius:12px;padding:12px 18px;margin:0 0 18px;font-size:15px}
+  .score b{font-family:var(--display);font-size:24px;font-weight:400;color:var(--rose)}
+  .q{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:0 0 14px}
+  .q .qn{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .q .qt{font-weight:600;margin:4px 0 12px;font-size:17px}
+  .opts{display:grid;gap:8px}
+  .opt{text-align:left;font:inherit;font-size:16px;background:var(--paper);border:1.5px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer;color:var(--text);transition:border-color .15s, background .15s}
+  .opt:hover:not(:disabled){border-color:var(--blush)}
+  .opt:disabled{cursor:default}
+  .opt.right{background:var(--ok-soft);border-color:var(--ok)}
+  .opt.wrong{background:var(--bad-soft);border-color:var(--bad)}
+  .fb{margin:12px 0 0;font-size:15px;display:none;border-left:3px solid var(--gold);padding:2px 0 2px 12px}
+  .fb.show{display:block}
+  .fb b{color:var(--ok)}
+  .fb.no b{color:var(--bad)}
+  .btn{font:inherit;font-size:15px;font-weight:600;border:none;border-radius:999px;padding:10px 20px;cursor:pointer;background:var(--ink);color:var(--cream)}
+  .btn:hover{background:var(--rose)}
+  .done{display:none;text-align:center;background:var(--ink);color:var(--cream);border-radius:14px;padding:24px;margin:6px 0 0}
+  .done.show{display:block}
+  .done .big{font-family:var(--display);font-size:40px;color:var(--blush);line-height:1.1}
+
+  /* Discussion */
+  .disc{counter-reset:d;display:grid;gap:12px}
+  .dq{counter-increment:d;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 20px 16px 66px;position:relative}
+  .dq::before{content:counter(d);position:absolute;left:20px;top:13px;font-family:var(--display);font-size:30px;color:var(--blush);line-height:1}
+  .dq .tag{display:inline-block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--gold);margin:0 0 4px}
+  .dq p{margin:0}
+  .dq .sub{color:var(--muted);font-size:15px;margin-top:6px}
+
+  footer{margin:64px 0 0;background:var(--ink);color:#cdbfae;font-size:14px;padding:30px 0 40px}
+  footer a{color:var(--gold-soft)}
+  footer p{margin:0 0 8px}
+
+  @media (max-width:560px){
+    body{font-size:16px}
+    .reading p{padding-left:30px;font-size:17px}
+    .reading h3,.tip-hint{padding-left:30px}
+    .cover{padding:26px 22px}
+    .dq{padding-left:54px}
+    .dq::before{left:16px}
+  }
+  @media print{
+    nav.toc,.pop,#check{display:none}
+    header.hero,.cover,footer{background:#fff;color:#000}
+    .term{border:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">Reading · Level B2–C1 · Science &amp; health</p>
+    <h1>Feeding the mother, <em>feeding the baby</em></h1>
+    <p class="dek">What a new study of human milk in Burkina Faso, Pakistan and Tanzania tells us about mothers’ bodies, and about what science has overlooked.</p>
+    <div class="meta"><span>Reading ~10 min</span><span>14 key words</span><span>7-question check</span><span>8 discussion prompts</span></div>
+  </div>
+  <svg class="drop" viewBox="0 0 40 56" aria-hidden="true"><path d="M20 2 C20 2 4 24 4 36 a16 16 0 0 0 32 0 C36 24 20 2 20 2Z" fill="#f2dfb6"/></svg>
+</header>
+
+<nav class="toc" aria-label="Sections">
+  <div class="wrap">
+    <a href="#warmup">Warm-up</a>
+    <a href="#read">Read</a>
+    <a href="#cover">The cover</a>
+    <a href="#vocab">Vocabulary</a>
+    <a href="#check">Check</a>
+    <a href="#discuss">Discuss</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <section id="warmup">
+    <div class="warmup">
+      <h3>Before you read</h3>
+      <ol>
+        <li>Which do you think scientists know more about: human milk or cow’s milk? Why?</li>
+        <li>If a breastfeeding mother doesn’t eat enough, what do you think happens to her milk?</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="read" class="reading">
+    <p class="sec-label">The text</p>
+    <h3>Feeding the mother, feeding the baby</h3>
+    <p class="tip-hint">Tap any <b>underlined word</b> to see its meaning.</p>
+
+    <p data-n="1">Babies have always depended on breast milk, and formula still cannot fully replace it. Yet the relationship between mother, milk and baby has received surprisingly little scientific attention. Most research on mothers’ nutrition has focused on pregnancy and birth, not breastfeeding. The World Health Organization recommends extra food <span class="term" data-k="supplement">supplements</span> for <span class="term" data-k="undernourished">undernourished</span> pregnant women, but not for breastfeeding mothers, even though breastfeeding places huge <span class="term" data-k="demands">demands</span> on the body. And most of what we know about the contents of human milk comes from studies in wealthy countries.</p>
+
+    <p data-n="2">To <span class="term" data-k="gap">fill this gap</span>, an international team combined data from three <span class="term" data-k="trial">trials</span> in Burkina Faso, Pakistan and Tanzania. Some mothers received a food supplement that provided extra energy, protein, vitamins and minerals. Others received a high dose of vitamin B3. The researchers analysed 1,545 milk samples from 640 mothers and babies in great detail, from basic nutrients down to thousands of individual molecules, proteins and bacteria. As the authors put it, feeding a mother “feeds the infant twice”: first in the womb, then through her milk.</p>
+
+    <p data-n="3">Some things clearly changed. In all three countries, B vitamins in the milk rose. In Pakistan, vitamin B2 more than doubled, and in Tanzania, vitamin B3 nearly tripled. Fewer samples fell below healthy <span class="term" data-k="reference">reference levels</span>. The type of fat in the milk also shifted, and it <span class="term" data-k="reflect">reflected</span> what the supplement was made from: peanuts in Burkina Faso, chickpeas and lentils in Pakistan.</p>
+
+    <p data-n="4">Other things barely moved at all. The core of the milk (protein, lactose, total energy and, in most cases, fat) stayed <span class="term" data-k="remarkably">remarkably</span> stable. So did its special sugars, its protective proteins and its bacteria. The body appears to “<span class="term" data-k="buffer">buffer</span>” these components, protecting them by <span class="term" data-k="drawon">drawing on</span> the mother’s own fat and nutrient stores. An earlier trial in The Gambia found the same thing: giving breastfeeding mothers about 700 extra calories a day for a year did not increase how much milk they produced or how much fat it contained. This is good news for the baby, but it comes <span class="term" data-k="expense">at the expense of</span> the mother’s body.</p>
+
+    <p data-n="5">Better milk did not always mean bigger babies. Growth improved only in Pakistan, where the mothers were the most undernourished. In the other trials, the growth benefits came mainly from supplements taken during pregnancy. The authors argue, however, that weight and length don’t show everything: better vitamin levels may protect babies from <span class="term" data-k="deficiency">deficiency</span> diseases and support brain development. Their conclusion is that breastfeeding is an important and <span class="term" data-k="window">underused window</span>, and that nutrition programmes for mothers should continue after the baby is born.</p>
+  </section>
+
+  <section id="cover">
+    <div class="cover">
+      <p class="sec-label">Looking closer</p>
+      <h2>The cover</h2>
+      <p>The study was featured on the cover of <i>Science</i> on 26 November 2026. At the centre, a mother in a golden headwrap breastfeeds her baby inside a large cream-coloured flower. Around the flower, pink branches spread out in every direction, each one ending in clusters of rounded, drop-like shapes. They echo the structure inside the breast: a network of branching ducts that end in tiny sacs where milk is produced. The artist turns the mammary gland into a flower in bloom, something beautiful but also precisely <span class="term" data-k="engineered">engineered</span>. Below the flower hangs a single drop of milk, the product of the whole system. The headline reads simply: <i>Human Milk: Nutrition and More</i>.</p>
+      <p class="link">See the article and cover at <a href="https://www.science.org/doi/10.1126/science.aee9284" target="_blank" rel="noopener">science.org</a>.</p>
+    </div>
+  </section>
+
+  <section id="vocab">
+    <p class="sec-label">Key language</p>
+    <h2>Vocabulary</h2>
+    <p class="intro">Fourteen words and phrases from the text, each with a new example sentence.</p>
+    <div class="gloss" id="gloss"></div>
+  </section>
+
+  <section id="check">
+    <p class="sec-label">Comprehension</p>
+    <h2>Check your understanding</h2>
+    <p class="intro">Choose the best answer. You’ll see an explanation after each one.</p>
+    <div class="score"><span>Score: <b id="score">0</b> / <span id="total">0</span></span><button class="btn" id="reset" type="button">Start again</button></div>
+    <div id="quiz"></div>
+    <div class="done" id="done">
+      <div class="big" id="doneScore"></div>
+      <p id="doneMsg" style="margin:8px 0 0"></p>
+    </div>
+  </section>
+
+  <section id="discuss">
+    <p class="sec-label">Speaking</p>
+    <h2>Discussion</h2>
+    <p class="intro">Choose three or four. Give reasons and examples, and use at least three words from the vocabulary list.</p>
+    <div class="disc" id="disc"></div>
+  </section>
+
+</main>
+
+<div class="pop" id="pop" role="dialog" aria-live="polite"></div>
+
+<footer>
+  <div class="wrap">
+    <p><b style="color:#fff">Source:</b> Dailey-Chwalibóg et al., “Nutritional interventions’ impacts on human milk: Three trials in low-resource settings,” <i>Science</i>, 26 November 2026. <a href="https://www.science.org/doi/10.1126/science.aee9284" target="_blank" rel="noopener">doi:10.1126/science.aee9284</a></p>
+    <p>Reading text adapted and simplified for English learners. Companion study: Jauhal et al., “Shared patterns of human milk composition link mammary gland function to infant growth,” <i>Science</i>, 2026.</p>
+  </div>
+</footer>
+
+<script>
+const GLOSSARY = [
+  {k:"supplement", t:"supplement", p:"noun", d:"Something added to your diet to give you nutrients you may be missing.", x:"My doctor suggested taking a vitamin D supplement during the winter."},
+  {k:"undernourished", t:"undernourished", p:"adjective", d:"Not getting enough food, or enough of the right nutrients, to stay healthy.", x:"Children who are undernourished often find it hard to concentrate at school."},
+  {k:"demands", t:"demands (on)", p:"noun, plural", d:"The effort, energy or resources that something requires. Often: to place demands on someone or something.", x:"Training for a marathon places enormous demands on the heart."},
+  {k:"gap", t:"fill a gap", p:"phrase", d:"To provide something that was missing.", x:"The new evening course fills a gap in the university’s programme."},
+  {k:"trial", t:"trial", p:"noun", d:"A scientific test in which different groups receive different treatments and the results are compared.", x:"The new drug is in its final trial before it can be approved."},
+  {k:"reference", t:"reference level", p:"noun", d:"A standard value used to judge whether a measurement is normal or healthy.", x:"Her iron levels were well below the reference level, so she was given tablets."},
+  {k:"reflect", t:"reflect", p:"verb", d:"To show something, or to be a result or sign of it.", x:"The rise in food prices reflects higher energy costs."},
+  {k:"remarkably", t:"remarkably", p:"adverb", d:"In a way that is surprising or unusual.", x:"The 200-year-old bridge has remained remarkably strong."},
+  {k:"buffer", t:"buffer", p:"verb", d:"To protect something from the effects of change or harm.", x:"A year of savings helped buffer the family against the sudden loss of income."},
+  {k:"drawon", t:"draw on", p:"phrasal verb", d:"To use a supply of something you have built up, such as money, energy or experience.", x:"In the interview, she drew on ten years of experience in the field."},
+  {k:"expense", t:"at the expense of", p:"phrase", d:"In a way that causes harm or loss to someone or something else.", x:"He built a successful career, but at the expense of his health."},
+  {k:"deficiency", t:"deficiency", p:"noun", d:"A lack of something the body needs, such as a vitamin or mineral.", x:"A vitamin B12 deficiency can cause tiredness and memory problems."},
+  {k:"window", t:"(an underused) window", p:"noun", d:"A period of time when there is a good chance to do something. Underused: not used as much as it could be.", x:"The first 1,000 days of life are seen as a key window for good nutrition."},
+  {k:"engineered", t:"engineered", p:"adjective", d:"Carefully designed and built to work in a particular way.", x:"The stadium roof is engineered to open and close in under ten minutes."}
+];
+
+const QUIZ = [
+  {q:"According to paragraph 1, why does this area need more research?",
+   o:["Formula has recently become as good as breast milk.","Most research on mothers’ nutrition has focused on pregnancy and birth, not breastfeeding.","The WHO has stopped recommending breastfeeding.","There have already been too many studies of human milk in poorer countries."],
+   a:1, e:"The text says research has focused on pregnancy and birth, and that most milk studies come from wealthy countries."},
+  {q:"What do the authors mean when they say feeding a mother “feeds the infant twice”?",
+   o:["Mothers should eat twice as much while breastfeeding.","Babies need two meals for every one the mother eats.","Nutrition reaches the baby first in the womb, then through breast milk.","The supplement was given twice a day."],
+   a:2, e:"“First in the womb, then through her milk.” The mother’s diet matters both during pregnancy and after birth."},
+  {q:"Which part of the milk changed clearly in all three countries?",
+   o:["B vitamins","Protein","Lactose","The milk’s bacteria"],
+   a:0, e:"B vitamins rose in all three countries. B2 more than doubled in Pakistan, and B3 nearly tripled in Tanzania."},
+  {q:"What does the change in fat tell us?",
+   o:["The total amount of fat in the milk doubled.","The type of fat in the milk reflected what the supplement was made from.","Peanuts are better for babies than lentils.","The fat in the milk stopped changing after birth."],
+   a:1, e:"The type of fat shifted according to the supplement’s ingredients: peanuts in Burkina Faso, chickpeas and lentils in Pakistan."},
+  {q:"How does the body keep the core of the milk stable when the mother isn’t eating enough?",
+   o:["It produces less milk.","It removes protein from the milk.","It draws on the mother’s own fat and nutrient stores.","It slows down the baby’s growth."],
+   a:2, e:"The body “buffers” the milk by drawing on the mother’s reserves. That is good for the baby but comes at the expense of the mother."},
+  {q:"Where did supplements given after birth improve the babies’ growth?",
+   o:["In all three countries","Only in Pakistan, where the mothers were most undernourished","Only in Tanzania","In The Gambia"],
+   a:1, e:"Growth improved only in Pakistan. Elsewhere, growth benefits came mainly from supplements taken during pregnancy."},
+  {q:"On the magazine cover, what do the branching pink shapes represent?",
+   o:["Flowers in a garden","The structure inside the breast: branching ducts ending in tiny sacs where milk is made","Drops of blood","The bacteria found in milk"],
+   a:1, e:"The pink branches echo the mammary gland’s network of ducts and milk-producing sacs, drawn as a flower in bloom."}
+];
+
+const DISCUSS = [
+  {tag:"Research priorities", q:"Scientists arguably know more about cow’s milk than human milk.", s:"Why might that be? Think about who pays for research and what they hope to gain."},
+  {tag:"Women’s health", q:"The text says the relationship between mother, milk and baby has received “surprisingly little scientific attention”.", s:"Can you think of other areas of medicine where women’s bodies have been understudied? Why does this happen?"},
+  {tag:"The mother’s cost", q:"The body protects the baby’s milk at the expense of the mother’s own reserves.", s:"Should research measure the mother’s health as carefully as the baby’s? Why or why not?"},
+  {tag:"Policy", q:"Should the WHO recommend food supplements for breastfeeding mothers, not just pregnant women?", s:"What evidence would convince you: vitamin levels, growth, cost, or something else?"},
+  {tag:"Measuring success", q:"In two of the three trials, the milk got better but the babies didn’t grow more.", s:"Is that programme a success? How should we decide what counts as success in health?"},
+  {tag:"Global science", q:"Most of what we know about human milk comes from studies in wealthy countries.", s:"Why does it matter where research is done and who takes part?"},
+  {tag:"The cover", q:"Why do you think the artist placed the mother and baby inside a flower?", s:"What does the design say about the topic? Would a photograph have worked better?"},
+  {tag:"Your country", q:"How are breastfeeding mothers supported where you live?", s:"Think about parental leave, workplaces, healthcare and public attitudes."}
+];
+
+/* Glossary */
+const gloss = document.getElementById("gloss");
+const byKey = {};
+GLOSSARY.forEach(g => {
+  byKey[g.k] = g;
+  const c = document.createElement("div");
+  c.className = "card"; c.id = "g-" + g.k;
+  c.innerHTML = '<div class="t"></div><div class="p"></div><p class="d"></p><p class="x"></p>';
+  c.querySelector(".t").textContent = g.t;
+  c.querySelector(".p").textContent = g.p;
+  c.querySelector(".d").textContent = g.d;
+  c.querySelector(".x").textContent = g.x;
+  gloss.appendChild(c);
+});
+
+/* Popover on underlined terms */
+const pop = document.getElementById("pop");
+let activeTerm = null;
+function hidePop(){ pop.classList.remove("show"); if(activeTerm){activeTerm.classList.remove("active"); activeTerm = null;} }
+function showPop(el){
+  const g = byKey[el.dataset.k]; if(!g) return;
+  if(activeTerm === el){ hidePop(); return; }
+  hidePop();
+  activeTerm = el; el.classList.add("active");
+  pop.innerHTML = '<span class="pt"></span><span class="pp"></span><p class="pd"></p><p class="px"></p>';
+  pop.querySelector(".pt").textContent = g.t;
+  pop.querySelector(".pp").textContent = g.p;
+  pop.querySelector(".pd").textContent = g.d;
+  pop.querySelector(".px").textContent = g.x;
+  pop.classList.add("show");
+  const r = el.getBoundingClientRect();
+  const w = Math.min(320, window.innerWidth - 24);
+  let left = r.left + window.scrollX;
+  left = Math.max(12, Math.min(left, window.scrollX + window.innerWidth - w - 12));
+  pop.style.left = left + "px";
+  pop.style.top = (r.bottom + window.scrollY + 8) + "px";
+}
+document.querySelectorAll(".term").forEach(el => {
+  el.setAttribute("tabindex","0");
+  el.setAttribute("role","button");
+  el.addEventListener("click", e => { e.stopPropagation(); showPop(el); });
+  el.addEventListener("keydown", e => { if(e.key === "Enter" || e.key === " "){ e.preventDefault(); showPop(el); } });
+});
+document.addEventListener("click", e => { if(!pop.contains(e.target)) hidePop(); });
+document.addEventListener("keydown", e => { if(e.key === "Escape") hidePop(); });
+window.addEventListener("resize", hidePop);
+
+/* Quiz */
+const quiz = document.getElementById("quiz");
+const scoreEl = document.getElementById("score");
+document.getElementById("total").textContent = QUIZ.length;
+let score = 0, answered = 0;
+function buildQuiz(){
+  quiz.innerHTML = ""; score = 0; answered = 0; scoreEl.textContent = "0";
+  document.getElementById("done").classList.remove("show");
+  QUIZ.forEach((item, i) => {
+    const box = document.createElement("div"); box.className = "q";
+    box.innerHTML = '<div class="qn"></div><div class="qt"></div><div class="opts"></div><p class="fb"></p>';
+    box.querySelector(".qn").textContent = "Question " + (i+1);
+    box.querySelector(".qt").textContent = item.q;
+    const opts = box.querySelector(".opts"), fb = box.querySelector(".fb");
+    item.o.forEach((txt, j) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "opt"; b.textContent = txt;
+      b.addEventListener("click", () => {
+        opts.querySelectorAll(".opt").forEach(x => x.disabled = true);
+        const ok = j === item.a;
+        b.classList.add(ok ? "right" : "wrong");
+        if(!ok) opts.children[item.a].classList.add("right");
+        fb.innerHTML = ok ? "<b>Correct.</b> " : "<b>Not quite.</b> ";
+        fb.appendChild(document.createTextNode(item.e));
+        fb.classList.add("show"); if(!ok) fb.classList.add("no");
+        if(ok){ score++; scoreEl.textContent = score; }
+        answered++;
+        if(answered === QUIZ.length) finish();
+      });
+      opts.appendChild(b);
+    });
+    quiz.appendChild(box);
+  });
+}
+function finish(){
+  const d = document.getElementById("done");
+  document.getElementById("doneScore").textContent = score + " / " + QUIZ.length;
+  document.getElementById("doneMsg").textContent =
+    score === QUIZ.length ? "Excellent. You’ve understood the text in detail." :
+    score >= QUIZ.length - 2 ? "Well done. Reread the paragraphs for any questions you missed." :
+    "Go back to the text, find the answers, then try again.";
+  d.classList.add("show");
+}
+document.getElementById("reset").addEventListener("click", buildQuiz);
+buildQuiz();
+
+/* Discussion */
+const disc = document.getElementById("disc");
+DISCUSS.forEach(d => {
+  const el = document.createElement("div"); el.className = "dq";
+  el.innerHTML = '<span class="tag"></span><p></p><p class="sub"></p>';
+  el.querySelector(".tag").textContent = d.tag;
+  el.querySelector("p").textContent = d.q;
+  el.querySelector(".sub").textContent = d.s;
+  disc.appendChild(el);
+});
+</script>
+</body>
+</html>
