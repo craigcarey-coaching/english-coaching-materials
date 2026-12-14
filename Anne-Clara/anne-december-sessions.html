@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anne · In-person sessions, 15 & 17 December</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,600&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#f7f2e8;--paper:#fffdf8;--navy:#1e2a45;--rust:#b4532a;--teal:#2a7a76;--ink:#2b2b2b;--muted:#6b6658;--line:#e3dccb;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.6 Lora,Georgia,serif}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-style:italic;color:var(--navy);font-weight:600;line-height:1.2}
+h1{font-size:2.1rem;margin:.2em 0}
+h2{font-size:1.5rem;margin:0 0 .3em}
+h3{font-size:1.12rem;margin:1.1em 0 .4em}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px 80px}
+header.top{padding:34px 0 6px}
+.kicker{font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:var(--rust)}
+.lead{color:var(--muted);margin-top:.2em}
+.bar{position:sticky;top:0;z-index:10;background:var(--navy);color:#fff}
+.bar .in{max-width:880px;margin:0 auto;padding:10px 20px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;font-size:.95rem}
+.bar b{font-size:1.1rem}
+.bar label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.bar .right{margin-left:auto;display:flex;gap:8px}
+.bar button{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:6px;padding:4px 10px;font:inherit;font-size:.88rem;cursor:pointer}
+.tabs{display:flex;gap:8px;margin:16px 0 0}
+.tab{font:inherit;font-family:Fraunces,Georgia,serif;font-style:italic;font-size:1.1rem;padding:8px 18px;border-radius:10px 10px 0 0;border:1px solid var(--line);border-bottom:none;background:#efe8d8;color:var(--navy);cursor:pointer}
+.tab.on{background:var(--paper);font-weight:600}
+.pane{display:none}
+.pane.on{display:block}
+section.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:22px 24px;margin:20px 0}
+.badge{display:inline-block;font-size:.78rem;background:var(--teal);color:#fff;border-radius:999px;padding:2px 11px;margin-bottom:8px}
+.badge.brk{background:var(--rust)}
+.breakline{text-align:center;color:var(--rust);font-family:Fraunces,Georgia,serif;font-style:italic;font-size:1.1rem;margin:28px 0}
+.task{border-left:3px solid var(--teal);padding-left:14px;margin:18px 0}
+.inst{font-weight:600;margin:.2em 0 .6em}
+.model{background:#f3ede0;border-radius:8px;padding:14px 18px}
+.hl{background:#fbe3d6;border-bottom:2px solid var(--rust);padding:0 2px;border-radius:3px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:9px 0}
+.row .q{flex:1 1 260px}
+.opts{display:flex;gap:6px;flex-wrap:wrap}
+.opt,.btn{font:inherit;font-size:.92rem;background:#fff;border:1px solid var(--line);border-radius:6px;padding:4px 11px;cursor:pointer;color:var(--ink)}
+.opt:hover,.btn:hover{border-color:var(--teal)}
+.btn.main{background:var(--teal);border-color:var(--teal);color:#fff}
+.opt.ok{background:var(--teal);border-color:var(--teal);color:#fff}
+.opt.no{background:var(--rust);border-color:var(--rust);color:#fff}
+.spk{font:inherit;font-size:.85rem;background:#eef5f4;border:1px solid #cfe3e1;border-radius:6px;padding:3px 8px;cursor:pointer;color:var(--teal)}
+.nospeech .spk{display:none}
+textarea,input[type=text]{width:100%;font:inherit;font-size:.98rem;border:1px solid var(--line);border-radius:8px;padding:9px 10px;background:#fff;color:var(--ink)}
+textarea{min-height:120px;resize:vertical}
+.count{font-size:.85rem;color:var(--muted);text-align:right}
+.checks label{display:block;margin:5px 0;cursor:pointer}
+.checks input{margin-right:8px}
+ul.prompts{margin:.3em 0;padding-left:1.2em}
+ul.prompts li{margin:3px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.grid2{grid-template-columns:1fr}}
+.drawbox{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.drawcard{min-width:240px;min-height:96px;display:flex;flex-direction:column;justify-content:center;align-items:center;background:#fff;border:2px solid var(--navy);border-radius:12px;padding:12px 18px;text-align:center}
+.drawcard .big{font-family:Fraunces,Georgia,serif;font-style:italic;font-size:1.5rem;color:var(--navy)}
+.drawcard .tag{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--rust)}
+.para{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 18px;line-height:2}
+.edw{cursor:pointer;border-bottom:2px dotted var(--muted);padding:0 2px;border-radius:3px}
+.edw.mk{background:#dcefed;border-bottom-color:var(--teal)}
+.edw.good{background:var(--teal);color:#fff}
+.edw.miss{outline:2px solid var(--rust)}
+.edw.wrong{background:var(--rust);color:#fff}
+.report{background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px 22px}
+.report h3{margin-top:0}
+.rolecard{background:#eef5f4;border:1px solid #cfe3e1;border-radius:10px;padding:14px 16px}
+.rolecard.rust{background:#fbefe8;border-color:#efd3c4}
+.rolecard h3{margin-top:0}
+.rolecard table{border-collapse:collapse;width:100%;font-size:.95rem}
+.rolecard td{padding:3px 6px;border-bottom:1px solid #d7e7e5;vertical-align:top}
+.bank{columns:2;column-gap:26px;font-size:.95rem}
+.bank h4{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--rust);margin:.7em 0 .15em;break-after:avoid}
+.bank p{margin:.1em 0;break-inside:avoid}
+@media(max-width:640px){.bank{columns:1}}
+.dash{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:760px){.dash{grid-template-columns:repeat(2,1fr)}}
+.tile{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:4px}
+.tile .lab{font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.tile .fig{font-family:Fraunces,Georgia,serif;font-style:italic;font-size:1.5rem;color:var(--navy);line-height:1.1}
+.tile .sub{font-size:.8rem;color:var(--muted)}
+.tile .said{font-size:.88rem;color:var(--teal);display:none}
+.tile.show .said{display:block}
+.tile .ctl{display:flex;gap:6px;margin-top:auto}
+.stretch{display:none}
+body.stretch-on .stretch{display:block}
+body.stretch-on .row.stretch{display:flex}
+.stag{font-size:.72rem;background:var(--rust);color:#fff;border-radius:4px;padding:1px 6px;margin-right:6px}
+table.up{width:100%;border-collapse:collapse}
+table.up th{text-align:left;font-size:.85rem;color:var(--muted);font-weight:600;padding:4px}
+table.up td{padding:4px;width:50%}
+.small{font-size:.88rem;color:var(--muted)}
+.result{margin-top:12px;padding:12px 16px;border-radius:8px;background:#eef5f4;border:1px solid #cfe3e1;display:none}
+.result.show{display:block}
+.result b{font-family:Fraunces,Georgia,serif;font-style:italic;font-size:1.4rem;color:var(--navy)}
+.qnum{color:var(--muted);font-size:.85rem;margin-right:4px}
+.qsec{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--rust);margin:16px 0 2px}
+details.teacher{margin-top:26px;background:#fff;border:2px dashed var(--rust);border-radius:10px;padding:12px 18px}
+details.teacher summary{cursor:pointer;font-weight:600;color:var(--rust)}
+details.teacher li{margin:4px 0}
+.noshare{display:inline-block;background:var(--rust);color:#fff;font-size:.75rem;border-radius:4px;padding:1px 8px;margin-left:8px}
+a{color:var(--teal)}
+footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:30px}
+</style>
+</head>
+<body>
+
+<div class="bar"><div class="in">
+  <span><span id="scoreLabel">Tuesday</span> score <b id="score">0</b> / <span id="total">0</span></span>
+  <label><input type="checkbox" id="stretchToggle"> Stretch</label>
+  <span class="right"><button id="reset" type="button">Reset page</button></span>
+</div></div>
+
+<div class="wrap">
+<header class="top">
+  <div class="kicker">Anne · In person · 2 × 2 hours</div>
+  <h1>Stories, numbers and people</h1>
+  <p class="lead">Tuesday: past and future recall, -ed endings, numbers, the past continuous. Thursday: putting it all together in HR situations, then a review.</p>
+  <div class="tabs">
+    <button class="tab on" type="button" data-pane="tue">Tuesday 15 Dec</button>
+    <button class="tab" type="button" data-pane="thu">Thursday 17 Dec</button>
+  </div>
+</header>
+
+<!-- ================= TUESDAY ================= -->
+<div class="pane on" id="pane-tue">
+
+<section class="card">
+  <span class="badge">T1 · Settle · 10 min</span>
+  <h2>Warm-up</h2>
+  <ul class="prompts">
+    <li>What did you do last weekend?</li>
+    <li>What are you going to do over the holidays?</li>
+    <li>What was the best part of your work last week?</li>
+  </ul>
+</section>
+
+<section class="card">
+  <span class="badge">T2 · Recall · 15 min</span>
+  <h2>Then and next</h2>
+  <div class="task">
+    <p class="inst">A. Draw a card. You have 10 seconds to say a true sentence about your life or work.</p>
+    <div class="drawbox">
+      <div class="drawcard"><span class="tag" id="cardTag">past or future?</span><span class="big" id="cardText">Draw a card</span></div>
+      <div>
+        <button class="btn main" type="button" id="drawBtn">Draw a card</button>
+        <p class="small" id="cardLeft">16 cards</p>
+      </div>
+    </div>
+    <p class="small">Past: <em>did / -ed / irregular verbs</em>. Future: <em>will</em> (decided now) · <em>going to</em> (plan) · <em>present continuous</em> (in the diary).</p>
+  </div>
+  <div class="task">
+    <p class="inst">B. Quick check</p>
+    <div id="recall"></div>
+  </div>
+</section>
+
+<section class="card">
+  <span class="badge">T3 · Pronunciation · 15 min</span>
+  <h2>-ed endings: extra syllable or not?</h2>
+  <p>Rule: if the verb ends in a <strong>/t/</strong> or <strong>/d/</strong> sound, <em>-ed</em> adds a syllable: <strong>/ɪd/</strong>. need → need<strong>ed</strong> (two syllables). For other verbs, you don't add a syllable: ask → asked (one syllable).</p>
+  <div class="task">
+    <p class="inst">A. Listen, say it, then choose.</p>
+    <div id="edsort"></div>
+  </div>
+  <div class="task">
+    <p class="inst">B. Read this aloud. Then tap every verb that takes the extra syllable /ɪd/, and check.</p>
+    <div class="para" id="edpara">On Monday I <span class="edw" data-y="1">attended</span> a meeting with two staff representatives. They <span class="edw" data-y="1">wanted</span> a new schedule for the night team. We <span class="edw" data-y="0">discussed</span> the problem, <span class="edw" data-y="0">listened</span> to both sides and <span class="edw" data-y="0">looked</span> at the absence figures. The manager <span class="edw" data-y="0">explained</span> his position, and I <span class="edw" data-y="1">suggested</span> a compromise. In the end, everyone <span class="edw" data-y="0">agreed</span>, and I <span class="edw" data-y="1">reported</span> the decision to HR. I <span class="edw" data-y="1">started</span> the day tired, but I <span class="edw" data-y="0">finished</span> it happy.</div>
+    <div class="row"><button class="btn main" type="button" id="edCheck">Check</button><button class="btn" type="button" id="edClear">Clear</button><button class="spk" type="button" id="edListen">🔊 Listen</button><span class="small" id="edMsg"></span></div>
+  </div>
+</section>
+
+<section class="card">
+  <span class="badge">T4 · Numbers I · 20 min</span>
+  <h2>Numbers: listen and write, see and say</h2>
+  <p>Open <a href="../resources/numbers-practice.html" target="_blank" rel="noopener">Numbers practice</a> and work through <strong>sections 1 and 2</strong>.</p>
+</section>
+
+<div class="breakline">— Break · 5–7 minutes —</div>
+
+<section class="card">
+  <span class="badge">T5 · Discover · 13 min</span>
+  <h2>What was happening?</h2>
+  <div class="report">
+    <h3>Incident report: Warehouse B, Tuesday 3 November</h3>
+    <p>At 14:20, two employees <span class="hl">were moving</span> boxes in aisle 4. The forklift driver, Tom, <span class="hl">was talking</span> on his phone and <span class="hl">wasn't looking</span> at the top shelf. While the team <span class="hl">was working</span>, a pallet <span class="hl">fell</span> from the top shelf. Luckily, nobody <span class="hl">was standing</span> under it. The supervisor <span class="hl">called</span> the safety officer immediately. When the safety officer <span class="hl">arrived</span>, the two employees <span class="hl">were sitting</span> in the break room. They <span class="hl">were</span> still <span class="hl">shaking</span>.</p>
+  </div>
+  <div class="task">
+    <p class="inst">Two kinds of past action. Is each one a long action in the background, or a short event?</p>
+    <div id="pcsort"></div>
+    <p class="small">Then at the whiteboard: draw a timeline. Use a wavy line for background actions and an X for events.</p>
+  </div>
+</section>
+
+<section class="card">
+  <span class="badge">T6 · Practise · 15 min</span>
+  <h2>Background and interruption</h2>
+  <div class="task">
+    <p class="inst">A. Choose the best form.</p>
+    <div id="pcgap"></div>
+  </div>
+  <div class="task">
+    <p class="inst">B. Alibi! What were you doing at this time? Then finish the interruption.</p>
+    <div class="drawbox">
+      <div class="drawcard"><span class="tag">What were you doing…</span><span class="big" id="alibiText">New time</span><span class="small" id="alibiInt"></span></div>
+      <button class="btn main" type="button" id="alibiBtn">New time</button>
+    </div>
+    <p class="small">Example: <em>Yesterday at 7:30 a.m. I was having breakfast… when the phone rang.</em></p>
+  </div>
+</section>
+
+<section class="card">
+  <span class="badge">T7 · Speak · 17 min</span>
+  <h2>Role-play: the HR investigation</h2>
+  <p>You are the <strong>HR investigator</strong>. Interview Tom, the forklift driver. Find out what happened, in order.</p>
+  <div class="grid2">
+    <div class="rolecard">
+      <h3>Question frames</h3>
+      <ul class="prompts">
+        <li>What were you doing when the pallet fell?</li>
+        <li>Where were you standing / driving?</li>
+        <li>Was anyone else …ing near the shelf?</li>
+        <li>Why were you …ing?</li>
+        <li>What did you do next?</li>
+        <li>So, you were …ing when … Is that right?</li>
+      </ul>
+    </div>
+    <div class="rolecard rust">
+      <h3>My checklist</h3>
+      <div class="checks">
+        <label><input type="checkbox" data-key="t7a"> I asked at least three "What / Where were you…?" questions</label>
+        <label><input type="checkbox" data-key="t7b"> I used <em>when</em> or <em>while</em></label>
+        <label><input type="checkbox" data-key="t7c"> I checked the facts: "So… is that right?"</label>
+        <label><input type="checkbox" data-key="t7d"> I retold the incident in the right order</label>
+      </div>
+    </div>
+  </div>
+  <p class="inst" style="margin-top:14px">My notes</p>
+  <textarea data-key="t7notes" placeholder="What I found out…"></textarea>
+</section>
+
+<section class="card">
+  <span class="badge">T8 · Recap · 8 min</span>
+  <h2>What I'm taking away</h2>
+  <div class="grid2">
+    <div><p class="inst">One word</p><input type="text" data-key="tueWord"></div>
+    <div><p class="inst">One structure</p><input type="text" data-key="tueStructure"></div>
+  </div>
+  <p class="inst" style="margin-top:12px">One phrase</p>
+  <input type="text" data-key="tuePhrase">
+  <h3>Upgrades</h3>
+  <table class="up"><thead><tr><th>I said</th><th>Upgrade</th></tr></thead><tbody data-up="tue"></tbody></table>
+  <h3>Homework for Thursday</h3>
+  <p>Write a summary of the Warehouse B incident: 80–100 words. You will read it aloud on Thursday.</p>
+  <div class="checks">
+    <label><input type="checkbox" data-key="hw1"> 3 verbs in the past continuous</label>
+    <label><input type="checkbox" data-key="hw2"> 2 verbs with the extra syllable /ɪd/</label>
+    <label><input type="checkbox" data-key="hw3"> 1 date or time</label>
+  </div>
+  <textarea data-key="hwText" data-count="hwCount" placeholder="On 3 November at 14:20, two employees were…"></textarea>
+  <div class="count" id="hwCount">0 words</div>
+
+  <details class="teacher">
+    <summary>Teacher key: Tuesday <span class="noshare">Don't screen-share</span></summary>
+    <ul>
+      <li><strong>Quick check:</strong> went · Did · didn't · 'll · 'm going to · 're meeting · did · hired · Stretch: will have finished</li>
+      <li><strong>-ed sort, /ɪd/:</strong> decided, needed, reported, attended, consulted, wanted, created, presented. <strong>No extra syllable:</strong> asked, listened, discussed, worked, resolved, agreed, stopped, explained</li>
+      <li><strong>Paragraph, /ɪd/:</strong> attended, wanted, suggested, reported, started (5 of 11)</li>
+      <li><strong>Incident report:</strong> events = fell, called, arrived; all the others are background</li>
+      <li><strong>Gap fill:</strong> was writing · were signing · finished · were · were waiting · was raining · lost · Was · Stretch: "I read the report when you called"</li>
+    </ul>
+  </details>
+</section>
+</div>
+
+<!-- ================= THURSDAY ================= -->
+<div class="pane" id="pane-thu">
+
+<section class="card">
+  <span class="badge">H1 · Settle · 10 min</span>
+  <h2>Your incident summary</h2>
+  <ul class="prompts">
+    <li>Read your summary aloud. Take your time with the /ɪd/ verbs.</li>
+    <li>What was the hardest part to write?</li>
+  </ul>
+</section>
+
+<section class="card">
+  <span class="badge">H2 · Numbers II · 20 min</span>
+  <h2>Finance-scale numbers</h2>
+  <p>Open <a href="../resources/numbers-practice.html" target="_blank" rel="noopener">Numbers practice</a> and work through <strong>sections 3 and 4</strong>.</p>
+</section>
+
+<section class="card">
+  <span class="badge">H3 · Brief · 15 min</span>
+  <h2>HR snapshot: Lumen Group, Q4 2026</h2>
+  <p class="inst">A. Say each figure. Then reveal how it's said, or listen to it.</p>
+  <div class="dash" id="dash"></div>
+  <div class="task">
+    <p class="inst">B. Stand up. Give a 2-minute briefing to the management team. Then do it again, faster.</p>
+    <div class="bank">
+      <h4>Change</h4>
+      <p>Absence rose from 3.9% to 4.7%.</p>
+      <p>It increased by 0.8 percentage points.</p>
+      <p>Turnover stayed at around 12%.</p>
+      <h4>Budget</h4>
+      <p>We have spent 72% of the training budget.</p>
+      <p>That leaves about €52,000.</p>
+      <h4>Next steps</h4>
+      <p>Next quarter, we're going to…</p>
+      <p>I suggest that we…</p>
+      <h4>Handling a question</h4>
+      <p>That's a good question.</p>
+      <p>I'll check the figures and come back to you.</p>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <span class="badge">H4 · Map · 15 min</span>
+  <h2>Where you are on the tense map</h2>
+  <p>Open <a href="../resources/twelve-english-tenses.html#map" target="_blank" rel="noopener">The twelve English tenses</a> and look at section 2 only. Which tenses do you already use?</p>
+  <div class="task">
+    <p class="inst">At the whiteboard: draw your career timeline, then say one sentence for each tense.</p>
+    <ul class="prompts">
+      <li>In 20__, I <em>started</em>…</li>
+      <li>I <em>was working</em> in … when …</li>
+      <li>Today I <em>work</em> as…</li>
+      <li>Next year, I'<em>m going to</em>…</li>
+    </ul>
+    <p class="small">For January: <em>"When did you arrive?"</em> and <em>"Have you arrived?"</em> What's the difference?</p>
+  </div>
+</section>
+
+<div class="breakline">— Break · 5–7 minutes —</div>
+
+<section class="card">
+  <span class="badge">H5 · Speak and write · 23 min</span>
+  <h2>Role-play: a return-to-work meeting</h2>
+  <p>You are the <strong>HR wellbeing adviser</strong>. Karim is coming back to work after six weeks off.</p>
+  <div class="grid2">
+    <div class="rolecard">
+      <h3>Your card</h3>
+      <table>
+        <tr><td>Employee</td><td>Karim Benali, warehouse operator</td></tr>
+        <tr><td>Absence</td><td>6 weeks: back injury while lifting boxes in October</td></tr>
+        <tr><td>From Mon 4 January</td><td>50% hours, mornings only (2 weeks)</td></tr>
+        <tr><td>From Mon 18 January</td><td>75% hours (2 weeks)</td></tr>
+        <tr><td>From Mon 1 February</td><td>Full time</td></tr>
+        <tr><td>Until the review</td><td>No lifting over 10 kg</td></tr>
+        <tr><td>Review meeting</td><td>Fri 29 January, 10:00</td></tr>
+      </table>
+    </div>
+    <div class="rolecard rust">
+      <h3>My checklist</h3>
+      <div class="checks">
+        <label><input type="checkbox" data-key="h5a"> I welcomed Karim back</label>
+        <label><input type="checkbox" data-key="h5b"> I asked how he is and what happened</label>
+        <label><input type="checkbox" data-key="h5c"> I explained the plan with dates and percentages</label>
+        <label><input type="checkbox" data-key="h5d"> I checked he understood: "Does that work for you?"</label>
+        <label><input type="checkbox" data-key="h5e"> We agreed the review meeting</label>
+      </div>
+    </div>
+  </div>
+  <div class="task">
+    <p class="inst">Now write a short confirmation message to Karim (4–5 lines).</p>
+    <div class="checks">
+      <label><input type="checkbox" data-key="h5w1"> 2 dates</label>
+      <label><input type="checkbox" data-key="h5w2"> 1 percentage</label>
+      <label><input type="checkbox" data-key="h5w3"> <em>will</em> or <em>going to</em></label>
+      <label><input type="checkbox" data-key="h5w4"> <em>must / mustn't / don't have to</em></label>
+    </div>
+    <textarea data-key="h5text" data-count="h5count" placeholder="Dear Karim,&#10;&#10;Welcome back. As we discussed today…"></textarea>
+    <div class="count" id="h5count">0 words</div>
+  </div>
+</section>
+
+<section class="card">
+  <span class="badge">H6 · Review · 20 min</span>
+  <h2>Consolidation: everything we've done</h2>
+  <p class="small">20 questions. Answer them all to see your result.</p>
+  <div id="review"></div>
+  <div class="result" id="reviewResult"></div>
+</section>
+
+<section class="card">
+  <span class="badge">H7 · Close · 10 min</span>
+  <h2>What I can do now</h2>
+  <div class="checks">
+    <label><input type="checkbox" data-key="cd1"> I can talk about past events and future plans.</label>
+    <label><input type="checkbox" data-key="cd2"> I can say -ed endings clearly, with /ɪd/ after /t/ and /d/.</label>
+    <label><input type="checkbox" data-key="cd3"> I can describe what was happening when something happened.</label>
+    <label><input type="checkbox" data-key="cd4"> I can say and write large numbers, decimals and dates correctly.</label>
+    <label><input type="checkbox" data-key="cd5"> I can present HR figures in a meeting.</label>
+    <label><input type="checkbox" data-key="cd6"> I can lead a return-to-work conversation.</label>
+  </div>
+  <p class="inst" style="margin-top:14px">In January, I want to work on…</p>
+  <input type="text" data-key="january">
+  <h3>Upgrades</h3>
+  <table class="up"><thead><tr><th>I said</th><th>Upgrade</th></tr></thead><tbody data-up="thu"></tbody></table>
+
+  <details class="teacher">
+    <summary>Teacher key: Thursday <span class="noshare">Don't screen-share</span></summary>
+    <ul>
+      <li><strong>Snapshot:</strong> €185,000 × 72% spent ≈ €133,000, which leaves ≈ €52,000. Absence up 0.8 <em>percentage points</em> (not "0.8%").</li>
+      <li><strong>Review:</strong> 1 started · 2 Did · 3 's meeting · 4 'll · 5 attended · 6 discussed · 7 need ends in /d/ · 8 was writing · 9 were talking · 10 were · 11 fell · 12 4.7% · 13 two and a half million euros · 14 a billion · 15 by · 16 the fifteenth of December… · 17 grievance · 18 don't have to · 19 mustn't · 20 attended</li>
+    </ul>
+  </details>
+</section>
+</div>
+
+<footer>Prepared for Anne · December 2026</footer>
+</div>
+
+<script>
+(function(){
+  var KEY = "anne-december-v1";
+  var S = {ans:{}, txt:{}, chk:{}, stretch:false, tab:"tue", ed:{}, edChecked:false, show:{}};
+  try { var raw = localStorage.getItem(KEY); if (raw) { var p = JSON.parse(raw); if (p && typeof p === "object") { for (var k in p) S[k] = p[k]; } } } catch(e) {}
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} }
+
+  var canSpeak = ("speechSynthesis" in window) && ("SpeechSynthesisUtterance" in window);
+  if (!canSpeak) document.body.classList.add("nospeech");
+  function speak(text){
+    if (!canSpeak) return;
+    try {
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = "en-GB"; u.rate = 0.9;
+      var vs = window.speechSynthesis.getVoices() || [];
+      for (var i = 0; i < vs.length; i++) { if (vs[i].lang && vs[i].lang.indexOf("en-GB") === 0) { u.voice = vs[i]; break; } }
+      window.speechSynthesis.speak(u);
+    } catch(e) {}
+  }
+
+  function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+  var ITEMS = [];
+  var onAnswer = [];
+
+  function renderMCQ(containerId, tab, items, opts){
+    opts = opts || {};
+    var box = document.getElementById(containerId);
+    var n = 0;
+    items.forEach(function(it){
+      if (it.section) { box.appendChild(el("div", "qsec", it.section)); }
+      n++;
+      ITEMS.push({id:it.id, a:it.a, s:!!it.s, tab:tab, group:containerId});
+      var row = el("div", "row" + (it.s ? " stretch" : ""));
+      var q = el("div", "q");
+      if (opts.number) q.appendChild(el("span", "qnum", n + "."));
+      if (it.s) q.appendChild(el("span", "stag", "Stretch"));
+      q.appendChild(document.createTextNode(it.q));
+      if (it.say) {
+        var sp = el("button", "spk", "🔊"); sp.type = "button"; sp.title = "Listen";
+        sp.addEventListener("click", function(){ speak(it.say); });
+        q.appendChild(document.createTextNode(" ")); q.appendChild(sp);
+      }
+      var od = el("div", "opts");
+      it.opts.forEach(function(o, i){
+        var b = el("button", "opt", o); b.type = "button";
+        b.addEventListener("click", function(){ S.ans[it.id] = i; save(); paint(od, it); update(); });
+        od.appendChild(b);
+      });
+      row.appendChild(q); row.appendChild(od); box.appendChild(row);
+      paint(od, it);
+    });
+  }
+  function paint(od, it){
+    var c = S.ans[it.id];
+    Array.prototype.forEach.call(od.children, function(b, i){
+      b.classList.remove("ok", "no");
+      if (c === i) b.classList.add(i === it.a ? "ok" : "no");
+    });
+  }
+
+  /* ---------- TUESDAY DATA ---------- */
+  var CARDS = [
+    ["yesterday morning","past"],["last Friday","past"],["two weeks ago","past"],["in 2019","past"],
+    ["when I was 20","past"],["last December","past"],["my first day at work","past"],["last night","past"],
+    ["tomorrow","future"],["next week","future"],["in January","future"],["in five years","future"],
+    ["after this lesson","future"],["next summer","future"],["on Thursday","future"],["tonight","future"]
+  ];
+  var RECALL = [
+    {id:"r1", q:"I ___ to the union office yesterday.", opts:["go","went","have gone"], a:1},
+    {id:"r2", q:"___ you finish the report last week?", opts:["Do","Did","Have"], a:1},
+    {id:"r3", q:"She ___ come to the meeting on Monday. She was ill.", opts:["didn't","doesn't","wasn't"], a:0},
+    {id:"r4", q:"“The phone's ringing!” “I ___ answer it.”", opts:["'ll","'m going to"], a:0},
+    {id:"r5", q:"I decided last month: I ___ do an HR course next year.", opts:["'ll","'m going to"], a:1},
+    {id:"r6", q:"We ___ the director at 3 p.m. on Thursday. It's in the diary.", opts:["meet","'re meeting"], a:1},
+    {id:"r7", q:"When ___ you start your current job?", opts:["did","have","were"], a:0},
+    {id:"r8", q:"Last year the company ___ two new HR managers.", opts:["hired","has hired","hires"], a:0},
+    {id:"r9", q:"By next June, I ___ my HR training.", opts:["will finish","will have finished"], a:1, s:true}
+  ];
+  var ED_OPTS = ["+ syllable /ɪd/","no extra syllable"];
+  var ED = [["decided",0],["asked",1],["listened",1],["needed",0],["discussed",1],["reported",0],["worked",1],["resolved",1],
+            ["attended",0],["agreed",1],["consulted",0],["stopped",1],["wanted",0],["created",0],["explained",1],["presented",0]]
+    .map(function(p, i){ return {id:"e" + (i+1), q:p[0], say:p[0], opts:ED_OPTS, a:p[1]}; });
+  var PC_OPTS = ["background (in progress)","event (it happened)"];
+  var PC = [["were moving",0],["was talking",0],["wasn't looking",0],["was working",0],["fell",1],
+            ["was standing",0],["called",1],["arrived",1],["were sitting",0],["were shaking",0]]
+    .map(function(p, i){ return {id:"p" + (i+1), q:p[0], opts:PC_OPTS, a:p[1]}; });
+  var GAP = [
+    {id:"g1", q:"I ___ an email when my manager came in.", opts:["was writing","wrote"], a:0},
+    {id:"g2", q:"While we ___ the agreement, the fire alarm rang.", opts:["were signing","signed"], a:0},
+    {id:"g3", q:"She ___ her coffee and left the room.", opts:["finished","was finishing"], a:0},
+    {id:"g4", q:"What ___ you doing at 9 a.m. yesterday?", opts:["were","did"], a:0},
+    {id:"g5", q:"The employees ___ when the director arrived.", opts:["were waiting","waited"], a:0},
+    {id:"g6", q:"When I left the office, it ___ heavily.", opts:["was raining","rained"], a:0},
+    {id:"g7", q:"I ___ my keys while I was walking to the station.", opts:["lost","was losing"], a:0},
+    {id:"g8", q:"___ the union representative listening?", opts:["Was","Did"], a:0},
+    {id:"g9", q:"Which sentence means the reading started AFTER the call?", opts:["I was reading the report when you called.","I read the report when you called."], a:1, s:true}
+  ];
+  var TIMES = ["Yesterday at 7:30 a.m.","Last Saturday at 3 p.m.","This morning at 9:15","Last night at 11 p.m.",
+               "On 1 December at 1 p.m.","Last New Year's Eve at midnight","Sunday at lunchtime","Yesterday at 6 p.m."];
+  var INTS = ["…when the phone rang.","…when your boss called.","…when the lights went out.","…when someone knocked on the door.","…when a colleague arrived."];
+
+  /* ---------- THURSDAY DATA ---------- */
+  var DASH = [
+    {lab:"Headcount", fig:"1,248", sub:"employees", said:"one thousand, two hundred and forty-eight employees"},
+    {lab:"Absence rate", fig:"4.7%", sub:"Q3: 3.9%", said:"four point seven percent, up from three point nine percent"},
+    {lab:"Days lost", fig:"6.5", sub:"per employee", said:"six point five days per employee, or six and a half days"},
+    {lab:"Staff turnover", fig:"12.3%", sub:"last 12 months", said:"twelve point three percent"},
+    {lab:"Training budget", fig:"€185,000", sub:"for 2026", said:"a hundred and eighty-five thousand euros"},
+    {lab:"Budget spent", fig:"72%", sub:"at 30 November", said:"seventy-two percent"},
+    {lab:"Overtime", fig:"3,460 h", sub:"in November", said:"three thousand, four hundred and sixty hours"},
+    {lab:"Wellbeing survey", fig:"61%", sub:"response rate", said:"sixty-one percent"}
+  ];
+  var REVIEW = [
+    {section:"Past and future", id:"c1", q:"I ___ my current job in 2019.", opts:["start","started","have started"], a:1},
+    {id:"c2", q:"___ you go to the conference last month?", opts:["Did","Were","Have"], a:0},
+    {id:"c3", q:"The director ___ us at 10 a.m. tomorrow. It's in my diary.", opts:["'s meeting","meets","will to meet"], a:0},
+    {id:"c4", q:"“This box is heavy.” “Wait, I ___ help you.”", opts:["'ll","'m going to","help"], a:0},
+    {section:"-ed endings", id:"c5", q:"Which verb has an extra syllable, /ɪd/?", opts:["asked","attended","listened"], a:1},
+    {id:"c6", q:"Which verb has NO extra syllable?", opts:["decided","reported","discussed"], a:2},
+    {id:"c7", q:"Why is needed pronounced with /ɪd/?", opts:["need ends in a /d/ sound","it's a regular verb","it has two e's"], a:0},
+    {section:"Past continuous", id:"c8", q:"I ___ a report when the fire alarm rang.", opts:["wrote","was writing"], a:1},
+    {id:"c9", q:"While they ___, the manager arrived.", opts:["were talking","talked"], a:0},
+    {id:"c10", q:"What ___ you doing at 8 p.m. yesterday?", opts:["did","were","was"], a:1},
+    {id:"c11", q:"The pallet ___ while the team was working.", opts:["fell","was falling"], a:0},
+    {section:"Numbers", id:"c12", q:"How do you write “four point seven percent”?", opts:["4,7%","4.7%","4/7%"], a:1},
+    {id:"c13", q:"How do you say €2,500,000?", opts:["two millions five hundred thousand euros","two and a half million euros","two milliards five hundred euros"], a:1},
+    {id:"c14", q:"A French “milliard” is ___ in English.", opts:["a million","a billion","a trillion"], a:1},
+    {id:"c15", q:"Salaries increased ___ 3%.", opts:["of","by","with"], a:1},
+    {id:"c16", q:"How do you say 15/12/2026 (UK)?", opts:["the fifteen of December, two thousand twenty-six","the fifteenth of December, twenty twenty-six","fifteen December twenty-six"], a:1},
+    {section:"HR language", id:"c17", q:"A formal complaint from an employee is a ___.", opts:["grievance","reclamation","claim"], a:0},
+    {id:"c18", q:"Employees ___ answer emails at the weekend. It's their choice.", opts:["mustn't","don't have to"], a:1},
+    {id:"c19", q:"Managers ___ send messages after 19:00. It's against the policy.", opts:["mustn't","don't have to"], a:0},
+    {id:"c20", q:"I ___ a meeting with the staff representatives yesterday.", opts:["assisted","attended"], a:1}
+  ];
+
+  [GAP, REVIEW].forEach(function(list){
+    list.forEach(function(it, i){
+      var shift = (list === GAP ? i : i * 2 + 1) % it.opts.length;
+      if (!shift || list === REVIEW && it.a !== 0) return;
+      it.opts = it.opts.slice(shift).concat(it.opts.slice(0, shift));
+      it.a = (it.a - shift + it.opts.length) % it.opts.length;
+    });
+  });
+  /* ---------- RENDER ---------- */
+  renderMCQ("recall", "tue", RECALL);
+  renderMCQ("edsort", "tue", ED);
+  renderMCQ("pcsort", "tue", PC);
+  renderMCQ("pcgap", "tue", GAP);
+  renderMCQ("review", "thu", REVIEW, {number:true});
+
+  // card draw
+  (function(){
+    var left = [];
+    function refill(){ left = CARDS.map(function(c, i){ return i; }); }
+    refill();
+    document.getElementById("drawBtn").addEventListener("click", function(){
+      if (!left.length) refill();
+      var k = Math.floor(Math.random() * left.length), idx = left.splice(k, 1)[0], c = CARDS[idx];
+      document.getElementById("cardText").textContent = c[0];
+      document.getElementById("cardTag").textContent = c[1];
+      document.getElementById("cardLeft").textContent = left.length ? left.length + " cards left" : "Last card. Click to shuffle again";
+    });
+  })();
+  document.getElementById("alibiBtn").addEventListener("click", function(){
+    document.getElementById("alibiText").textContent = TIMES[Math.floor(Math.random() * TIMES.length)];
+    document.getElementById("alibiInt").textContent = INTS[Math.floor(Math.random() * INTS.length)];
+  });
+
+  // -ed paragraph
+  var edWords = Array.prototype.slice.call(document.querySelectorAll("#edpara .edw"));
+  edWords.forEach(function(w, i){
+    w.addEventListener("click", function(){
+      S.ed[i] = !S.ed[i]; S.edChecked = false; save(); paintEd();
+    });
+  });
+  function paintEd(){
+    var correct = 0;
+    edWords.forEach(function(w, i){
+      w.classList.remove("mk","good","miss","wrong");
+      var y = w.getAttribute("data-y") === "1", m = !!S.ed[i];
+      if (y === m) correct++;
+      if (S.edChecked) {
+        if (y && m) w.classList.add("good");
+        else if (y && !m) w.classList.add("miss");
+        else if (!y && m) w.classList.add("wrong");
+      } else if (m) w.classList.add("mk");
+    });
+    document.getElementById("edMsg").textContent = S.edChecked ? correct + " / " + edWords.length + " correct" : "";
+    update();
+  }
+  document.getElementById("edCheck").addEventListener("click", function(){ S.edChecked = true; save(); paintEd(); });
+  document.getElementById("edClear").addEventListener("click", function(){ S.ed = {}; S.edChecked = false; save(); paintEd(); });
+  document.getElementById("edListen").addEventListener("click", function(){ speak(document.getElementById("edpara").textContent); });
+
+  // dashboard
+  (function(){
+    var box = document.getElementById("dash");
+    DASH.forEach(function(d, i){
+      var t = el("div", "tile" + (S.show["d" + i] ? " show" : ""));
+      t.appendChild(el("span", "lab", d.lab));
+      t.appendChild(el("span", "fig", d.fig));
+      t.appendChild(el("span", "sub", d.sub));
+      t.appendChild(el("span", "said", d.said));
+      var c = el("div", "ctl");
+      var r = el("button", "btn", "Reveal"); r.type = "button";
+      r.addEventListener("click", function(){ S.show["d" + i] = !S.show["d" + i]; save(); t.classList.toggle("show", !!S.show["d" + i]); });
+      var s = el("button", "spk", "🔊"); s.type = "button";
+      s.addEventListener("click", function(){ speak(d.said); });
+      c.appendChild(r); c.appendChild(s); t.appendChild(c); box.appendChild(t);
+    });
+  })();
+
+  // upgrade tables
+  document.querySelectorAll("tbody[data-up]").forEach(function(tb){
+    var key = tb.getAttribute("data-up");
+    for (var i = 1; i <= 5; i++){
+      var tr = el("tr");
+      ["a","b"].forEach(function(side){
+        var td = el("td"), inp = el("input"); inp.type = "text";
+        inp.setAttribute("data-key", "up-" + key + i + side);
+        td.appendChild(inp); tr.appendChild(td);
+      });
+      tb.appendChild(tr);
+    }
+  });
+
+  // fields
+  function words(s){ var m = (s || "").trim().match(/\S+/g); return m ? m.length : 0; }
+  document.querySelectorAll("textarea[data-key], input[type=text][data-key]").forEach(function(f){
+    var k = f.getAttribute("data-key");
+    if (S.txt[k] != null) f.value = S.txt[k];
+    var cid = f.getAttribute("data-count");
+    function cnt(){ if (cid) document.getElementById(cid).textContent = words(f.value) + " words"; }
+    f.addEventListener("input", function(){ S.txt[k] = f.value; save(); cnt(); });
+    cnt();
+  });
+  document.querySelectorAll("input[type=checkbox][data-key]").forEach(function(c){
+    var k = c.getAttribute("data-key");
+    c.checked = !!S.chk[k];
+    c.addEventListener("change", function(){ S.chk[k] = c.checked; save(); });
+  });
+
+  /* ---------- SCORE ---------- */
+  function update(){
+    var score = 0, total = 0;
+    ITEMS.forEach(function(it){
+      if (it.tab !== S.tab) return;
+      if (it.s && !S.stretch) return;
+      total++;
+      if (S.ans[it.id] === it.a) score++;
+    });
+    if (S.tab === "tue") {
+      total += edWords.length;
+      if (S.edChecked) edWords.forEach(function(w, i){ if ((w.getAttribute("data-y") === "1") === !!S.ed[i]) score++; });
+    }
+    document.getElementById("score").textContent = score;
+    document.getElementById("total").textContent = total;
+    document.getElementById("scoreLabel").textContent = S.tab === "tue" ? "Tuesday" : "Thursday";
+
+    // review result
+    var rv = ITEMS.filter(function(it){ return it.group === "review"; });
+    var answered = rv.filter(function(it){ return S.ans[it.id] != null; }).length;
+    var right = rv.filter(function(it){ return S.ans[it.id] === it.a; }).length;
+    var res = document.getElementById("reviewResult");
+    if (answered === rv.length) {
+      var pct = Math.round(right / rv.length * 100);
+      var msg = pct >= 85 ? "Excellent. This week's work is solid." : pct >= 65 ? "Good. Look again at the items in rust." : "Worth another look. Go back through the items in rust together.";
+      res.innerHTML = "";
+      res.appendChild(el("b", null, right + " / " + rv.length + " · " + pct + "%"));
+      res.appendChild(el("div", null, msg));
+      res.classList.add("show");
+    } else {
+      res.classList.remove("show");
+    }
+  }
+
+  /* ---------- TABS, STRETCH, RESET ---------- */
+  var tabs = document.querySelectorAll(".tab");
+  function showTab(t){
+    S.tab = t; save();
+    tabs.forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-pane") === t); });
+    document.getElementById("pane-tue").classList.toggle("on", t === "tue");
+    document.getElementById("pane-thu").classList.toggle("on", t === "thu");
+    update();
+  }
+  tabs.forEach(function(b){ b.addEventListener("click", function(){ showTab(b.getAttribute("data-pane")); window.scrollTo(0, 0); }); });
+
+  var tog = document.getElementById("stretchToggle");
+  function applyStretch(){ document.body.classList.toggle("stretch-on", !!S.stretch); tog.checked = !!S.stretch; }
+  tog.addEventListener("change", function(){ S.stretch = tog.checked; save(); applyStretch(); update(); });
+
+  document.getElementById("reset").addEventListener("click", function(){
+    if (!window.confirm("Clear all answers and notes on this page (both days)?")) return;
+    try { localStorage.removeItem(KEY); } catch(e) {}
+    location.reload();
+  });
+
+  applyStretch();
+  paintEd();
+  showTab(S.tab === "thu" ? "thu" : "tue");
+})();
+</script>
+</body>
+</html>

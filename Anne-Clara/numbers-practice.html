@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Numbers practice: hear it, write it, say it (B1–B2)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,600&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#f7f2e8;--paper:#fffdf8;--navy:#1e2a45;--rust:#b4532a;--teal:#2a7a76;--ink:#2b2b2b;--muted:#6b6658;--line:#e3dccb;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.6 Lora,Georgia,serif}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-style:italic;color:var(--navy);font-weight:600;line-height:1.2}
+h1{font-size:2.1rem;margin:.2em 0}
+h2{font-size:1.5rem;margin:0 0 .3em}
+h3{font-size:1.12rem;margin:1.1em 0 .4em}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px 80px}
+header.top{padding:34px 0 6px}
+.kicker{font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:var(--rust)}
+.lead{color:var(--muted);margin-top:.2em}
+nav.jump{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+nav.jump a{font-size:.9rem;color:var(--navy);background:#efe8d8;border-radius:999px;padding:3px 12px;text-decoration:none}
+.bar{position:sticky;top:0;z-index:10;background:var(--navy);color:#fff}
+.bar .in{max-width:880px;margin:0 auto;padding:10px 20px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;font-size:.95rem}
+.bar b{font-size:1.1rem}
+.bar label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.bar .right{margin-left:auto}
+.bar button{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:6px;padding:4px 10px;font:inherit;font-size:.88rem;cursor:pointer}
+section.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:22px 24px;margin:20px 0}
+.badge{display:inline-block;font-size:.78rem;background:var(--teal);color:#fff;border-radius:999px;padding:2px 11px;margin-bottom:8px}
+.intro{color:var(--muted);margin-top:0}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.row .q{flex:1 1 260px}
+.opts{display:flex;gap:6px;flex-wrap:wrap}
+.opt,.btn{font:inherit;font-size:.92rem;background:#fff;border:1px solid var(--line);border-radius:6px;padding:4px 11px;cursor:pointer;color:var(--ink)}
+.opt:hover,.btn:hover{border-color:var(--teal)}
+.btn.main{background:var(--teal);border-color:var(--teal);color:#fff}
+.opt.ok{background:var(--teal);border-color:var(--teal);color:#fff}
+.opt.no{background:var(--rust);border-color:var(--rust);color:#fff}
+.spk{font:inherit;font-size:.88rem;background:#eef5f4;border:1px solid #cfe3e1;border-radius:6px;padding:4px 10px;cursor:pointer;color:var(--teal);white-space:nowrap}
+.nospeech .spk{display:none}
+.nospeech .tts-note{display:block}
+.tts-note{display:none;font-size:.88rem;color:var(--rust)}
+.lw{display:grid;grid-template-columns:2.2rem auto 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.lw .n{font-family:Fraunces,Georgia,serif;font-style:italic;color:var(--muted)}
+.lw .hint{grid-column:2 / 5;font-size:.82rem;color:var(--muted);margin-top:-6px}
+.lw input{font:inherit;font-size:1rem;border:1px solid var(--line);border-radius:8px;padding:7px 10px;background:#fff;width:100%}
+.lw input.ok{border-color:var(--teal);box-shadow:0 0 0 2px rgba(42,122,118,.25)}
+.lw input.no{border-color:var(--rust);box-shadow:0 0 0 2px rgba(180,83,42,.25)}
+.lw .fb{grid-column:2 / 5;font-size:.9rem;display:none}
+.lw .fb.show{display:block}
+.fb .good{color:var(--teal);font-weight:600}
+.fb .bad{color:var(--rust);font-weight:600}
+@media(max-width:600px){.lw{grid-template-columns:2rem 1fr auto}.lw .hint,.lw .fb{grid-column:2 / 4}.lw .spk{grid-row:1}}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:760px){.cards{grid-template-columns:repeat(2,1fr)}}
+.sc{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.sc .fig{font-family:Fraunces,Georgia,serif;font-style:italic;font-size:1.6rem;color:var(--navy);line-height:1.15}
+.sc .ctx{font-size:.8rem;color:var(--muted)}
+.sc .said{display:none;color:var(--teal);font-size:.95rem}
+.sc.show .said{display:block}
+.sc .ctl{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
+.sc.got{border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal)}
+.sc.notyet{border-color:var(--rust)}
+.trap{background:#fbefe8;border:1px solid #efd3c4;border-radius:10px;padding:12px 16px;margin:14px 0;font-size:.95rem}
+.trap strong{color:var(--rust)}
+table.scale{border-collapse:collapse;width:100%;font-size:.95rem;margin:10px 0}
+table.scale th,table.scale td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}
+table.scale th{font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.stretch{display:none}
+body.stretch-on .stretch{display:block}
+body.stretch-on .row.stretch{display:flex}
+body.stretch-on .lw.stretch{display:grid}
+.stag{font-size:.72rem;background:var(--rust);color:#fff;border-radius:4px;padding:1px 6px;margin-right:6px}
+.small{font-size:.88rem;color:var(--muted)}
+details.teacher{margin-top:26px;background:#fff;border:2px dashed var(--rust);border-radius:10px;padding:12px 18px}
+details.teacher summary{cursor:pointer;font-weight:600;color:var(--rust)}
+details.teacher li{margin:4px 0}
+.noshare{display:inline-block;background:var(--rust);color:#fff;font-size:.75rem;border-radius:4px;padding:1px 8px;margin-left:8px}
+a{color:var(--teal)}
+footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:30px}
+</style>
+</head>
+<body>
+
+<div class="bar"><div class="in">
+  <span>Score <b id="score">0</b> / <span id="total">0</span></span>
+  <label><input type="checkbox" id="stretchToggle"> Stretch</label>
+  <span class="right"><button id="reset" type="button">Reset page</button></span>
+</div></div>
+
+<div class="wrap">
+<header class="top">
+  <div class="kicker">Practice · B1–B2 · Workplace and finance</div>
+  <h1>Numbers practice: hear it, write it, say it</h1>
+  <p class="lead">Four drills to go with the <a href="numbers-in-english.html">Numbers in English</a> reference page. Listen and write, see and say, fix the mistakes, then large numbers the way a finance team says them.</p>
+  <nav class="jump"><a href="#s1">1 · Listen and write</a><a href="#s2">2 · See it, say it</a><a href="#s3">3 · Fix the error</a><a href="#s4">4 · Finance scale</a></nav>
+  <p class="tts-note">Your browser can't play audio here. Ask your teacher to read the items aloud.</p>
+</header>
+
+<section class="card" id="s1">
+  <span class="badge">1 · Listen and write · 12 min</span>
+  <h2>Listen and write</h2>
+  <p class="intro">Press 🔊 (or listen to your teacher), then type what you hear in figures. The hint tells you which format to use. Press Enter to check.</p>
+  <div id="listen"></div>
+</section>
+
+<section class="card" id="s2">
+  <span class="badge">2 · See it, say it · 8 min</span>
+  <h2>See it, say it</h2>
+  <p class="intro">Say the figure out loud first. Then reveal the answer, listen, and be honest: did you say it right?</p>
+  <div class="cards" id="say"></div>
+</section>
+
+<section class="card" id="s3">
+  <span class="badge">3 · Fix the error · 8 min</span>
+  <h2>Fix the error</h2>
+  <p class="intro">Each sentence has a number mistake that French speakers often make. Say why it's wrong, then choose the correct version.</p>
+  <div class="trap"><strong>The big one:</strong> English uses a comma for thousands and a full stop for decimals: <strong>1,250.75</strong>. French does the opposite: 1 250,75 or 1.250,75.</div>
+  <div id="fix"></div>
+</section>
+
+<section class="card" id="s4">
+  <span class="badge">4 · Finance scale · 12 min</span>
+  <h2>Thousands, millions, billions</h2>
+  <table class="scale">
+    <thead><tr><th>Short form</th><th>Word</th><th>In figures</th><th>French</th></tr></thead>
+    <tbody>
+      <tr><td>k</td><td>thousand</td><td>1,000</td><td>mille</td></tr>
+      <tr><td>m</td><td>million</td><td>1,000,000</td><td>million</td></tr>
+      <tr><td>bn</td><td>billion</td><td>1,000,000,000</td><td><strong>milliard</strong></td></tr>
+      <tr><td>tn</td><td>trillion</td><td>1,000,000,000,000</td><td><strong>billion</strong></td></tr>
+    </tbody>
+  </table>
+  <div class="trap"><strong>Two rules:</strong> <em>million</em>, <em>billion</em>, <em>thousand</em> and <em>hundred</em> take no -s after a number: <em>two million euros</em>, not <em>two millions</em>. And a French <em>milliard</em> is an English <em>billion</em>.</div>
+  <h3>A. Convert</h3>
+  <div id="conv"></div>
+  <h3>B. Read the headline aloud</h3>
+  <p class="intro">Say it as a full sentence, the way you would in a meeting. Then reveal and listen.</p>
+  <div class="cards" id="head"></div>
+
+  <details class="teacher">
+    <summary>Teacher key <span class="noshare">Don't screen-share</span></summary>
+    <p class="small">Section 1 script, to read aloud if you aren't using the speaker button:</p>
+    <ol id="script"></ol>
+    <ul>
+      <li><strong>Section 3:</strong> €2,500,000 · 4.7% · 15 billion euros · 1,200 people · 2 million euros · increased by 3% · €50 · Two hundred employees · Stretch: 0.8 percentage points · March fourth</li>
+      <li><strong>Section 4A:</strong> €1,250,000 · £450,000 · $2,100,000,000 · €0.75m · 3 billion · 1 trillion</li>
+    </ul>
+  </details>
+</section>
+
+<footer>Numbers practice · companion to <a href="numbers-in-english.html">Numbers in English</a></footer>
+</div>
+
+<script>
+(function(){
+  var KEY = "numbers-practice-v1";
+  var S = {ans:{}, typed:{}, checked:{}, self:{}, show:{}, stretch:false};
+  try { var raw = localStorage.getItem(KEY); if (raw) { var p = JSON.parse(raw); if (p && typeof p === "object") { for (var k in p) S[k] = p[k]; } } } catch(e) {}
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} }
+
+  var canSpeak = ("speechSynthesis" in window) && ("SpeechSynthesisUtterance" in window);
+  if (!canSpeak) document.body.classList.add("nospeech");
+  function speak(text){
+    if (!canSpeak) return;
+    try {
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = "en-GB"; u.rate = 0.85;
+      var vs = window.speechSynthesis.getVoices() || [];
+      for (var i = 0; i < vs.length; i++) { if (vs[i].lang && vs[i].lang.indexOf("en-GB") === 0) { u.voice = vs[i]; break; } }
+      window.speechSynthesis.speak(u);
+    } catch(e) {}
+  }
+  function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+  /* ---------- DATA ---------- */
+  var LISTEN = [
+    {id:"l1", say:"the fifteenth of December, twenty twenty-six", hint:"Date (UK): DD/MM/YYYY", ok:["15/12/2026"]},
+    {id:"l2", say:"the third of March, nineteen ninety-eight", hint:"Date (UK): DD/MM/YYYY", ok:["03/03/1998","3/3/1998","3/03/1998","03/3/1998"]},
+    {id:"l3", say:"a quarter past two in the afternoon", hint:"Time, 24-hour clock", ok:["14:15","14.15"], trap:{"14h15":"14h15 is the French style. In English, write 14:15."}},
+    {id:"l4", say:"oh two oh, seven nine four six, oh nine five eight", hint:"Phone number (spaces are fine)", ok:["02079460958"], digitsOnly:true},
+    {id:"l5", say:"nineteen pounds ninety-nine", hint:"Money, with the symbol", ok:["£19.99"]},
+    {id:"l6", say:"two thousand, four hundred and fifty euros", hint:"Money, with the symbol", ok:["€2,450","€2450"]},
+    {id:"l7", say:"four point seven percent", hint:"Percentage", ok:["4.7%"]},
+    {id:"l8", say:"nought point five", hint:"Decimal", ok:["0.5",".5"]},
+    {id:"l9", say:"one million, two hundred thousand", hint:"In figures, in full", ok:["1,200,000"]},
+    {id:"l10", say:"three point two billion dollars", hint:"Short form, with the symbol (bn)", ok:["$3.2bn","$3.2billion"]},
+    {id:"l11", say:"fifteen hundred", hint:"In figures", ok:["1,500","1500"]},
+    {id:"l12", say:"twelve thousand, five hundred and seventy", hint:"In figures", ok:["12,570","12570"]},
+    {id:"l13", say:"the nineteen-nineties", hint:"Decade, in figures", ok:["1990s","the1990s"], s:true},
+    {id:"l14", say:"a hundred and thirty-five thousand euros a year", hint:"Money, with the symbol (salary)", ok:["€135,000","€135000","€135k","€135,000ayear","€135,000peryear"], s:true}
+  ];
+  var SAY = [
+    {fig:"1,250.75", ctx:"a figure in a report", said:"one thousand, two hundred and fifty point seven five"},
+    {fig:"0.07", ctx:"a decimal", said:"nought point oh seven (UK), or zero point zero seven"},
+    {fig:"¾", ctx:"a fraction", said:"three quarters"},
+    {fig:"2.5%", ctx:"a pay rise", said:"two point five percent"},
+    {fig:"€42,500", ctx:"a salary, per year", said:"forty-two thousand, five hundred euros a year"},
+    {fig:"€1.8m", ctx:"a budget", said:"one point eight million euros"},
+    {fig:"$4.5bn", ctx:"revenue", said:"four point five billion dollars"},
+    {fig:"1,000,000,000", ctx:"a French milliard", said:"one billion"},
+    {fig:"13:45", ctx:"a meeting time", said:"thirteen forty-five, or a quarter to two"},
+    {fig:"2008", ctx:"a year", said:"two thousand and eight"},
+    {fig:"1998", ctx:"a year", said:"nineteen ninety-eight"},
+    {fig:"07/09/2026", ctx:"a date (UK)", said:"the seventh of September, twenty twenty-six"}
+  ];
+  var FIX = [
+    {id:"f1", q:"Our budget is €2.500.000.", opts:["€2,500,000","2.500.000 €","€2.500,000"], a:0},
+    {id:"f2", q:"Absence rose to 4,7 %.", opts:["4.7%","4,7%","4.7 percents"], a:0},
+    {id:"f3", q:"The group's revenue is 15 milliards euros.", opts:["15 billion euros","15 milliard euros","15 billions euros"], a:0},
+    {id:"f4", q:"We hired 1.200 people this year.", opts:["1,200 people","1.200 people","1200,00 people"], a:0},
+    {id:"f5", q:"Profit was 2 millions euros.", opts:["2 million euros","2 millions of euros","2 million of euros"], a:0},
+    {id:"f6", q:"Salaries increased of 3%.", opts:["increased by 3%","increased with 3%","increased of 3 percents"], a:0},
+    {id:"f7", q:"The price is 50 €.", opts:["€50","50 €","50€"], a:0},
+    {id:"f8", q:"Two hundreds employees attended.", opts:["Two hundred employees","Two hundreds of employees","Two hundred of employees"], a:0},
+    {id:"f9", q:"Absence went from 3.9% to 4.7%, an increase of 0.8%.", opts:["an increase of 0.8 percentage points","an increase of 0.8 percents","an increase of 0,8 points"], a:0, s:true},
+    {id:"f10", q:"You write “meeting on 03/04” to an American colleague. They read:", opts:["the third of April","March fourth"], a:1, s:true}
+  ];
+  // shuffle option order deterministically so the answer isn't always first
+  FIX.forEach(function(it, i){
+    var shift = i % it.opts.length;
+    if (!shift) return;
+    var o = it.opts.slice(shift).concat(it.opts.slice(0, shift));
+    it.a = (it.a - shift + it.opts.length) % it.opts.length;
+    it.opts = o;
+  });
+  var CONV = [
+    {id:"v1", q:"€1.25m =", opts:["€1,250,000","€125,000","€1,250"], a:0},
+    {id:"v2", q:"£450k =", opts:["£4,500","£450,000","£45,000"], a:1},
+    {id:"v3", q:"$2.1bn =", opts:["$2,100,000","$21,000,000,000","$2,100,000,000"], a:2},
+    {id:"v4", q:"€750,000 =", opts:["€7.5m","€0.75m","€75k"], a:1},
+    {id:"v5", q:"French “3 milliards” =", opts:["3 million","3 billion","3 trillion"], a:1},
+    {id:"v6", q:"French “1 billion” =", opts:["1 billion","1 million","1 trillion"], a:2}
+  ];
+  var HEAD = [
+    {fig:"Revenue up 8.4% to €1.25bn", ctx:"annual results", said:"Revenue was up eight point four percent to one point two five billion euros."},
+    {fig:"Payroll costs: £36.7m, down 2%", ctx:"HR budget", said:"Payroll costs were thirty-six point seven million pounds, down two percent."},
+    {fig:"Headcount rises to 12,480", ctx:"workforce report", said:"Headcount rose to twelve thousand, four hundred and eighty."},
+    {fig:"Bonus pool cut by a third to $90k", ctx:"team budget", said:"The bonus pool was cut by a third to ninety thousand dollars."}
+  ];
+
+  var ITEMS = []; // {id, kind, s}
+
+  /* ---------- LISTEN AND WRITE ---------- */
+  function norm(s){ return (s || "").replace(/[  \s]/g, "").replace(/[’‘]/g, "'").toLowerCase(); }
+  function swapSep(s){ return s.replace(/[.,]/g, function(c){ return c === "," ? "." : ","; }); }
+  function judge(it, raw){
+    var v = norm(raw);
+    if (!v) return null;
+    var oks = it.ok.map(norm);
+    if (it.digitsOnly) { v = v.replace(/\D/g, ""); }
+    if (oks.indexOf(v) >= 0) return {ok:true};
+    if (it.trap) { for (var t in it.trap) { if (norm(t) === v) return {ok:false, msg:it.trap[t]}; } }
+    var sv = swapSep(v), sepMsg = "Separator swap: English uses a comma for thousands and a full stop for decimals.";
+    if (oks.indexOf(sv) >= 0) return {ok:false, msg:sepMsg};
+    for (var j = 0; j < oks.length; j++) { if (/^[€£$]/.test(oks[j]) && oks[j].slice(1) === sv) return {ok:false, msg:sepMsg + " Also, put the currency symbol before the number."}; }
+    var m = v.match(/^(.*?)([€£$])$/);
+    if (m && oks.indexOf(m[2] + m[1]) >= 0) return {ok:false, msg:"In English the currency symbol goes before the number: " + it.ok[0] + "."};
+    for (var i = 0; i < oks.length; i++) { if (/^[€£$]/.test(oks[i]) && oks[i].slice(1) === v) return {ok:false, msg:"Add the currency symbol, before the number: " + it.ok[0] + "."}; }
+    if (/(million|billion|thousand|hundred)s/.test(v)) return {ok:false, msg:"No -s on million / billion / thousand after a number."};
+    return {ok:false, msg:""};
+  }
+  (function(){
+    var box = document.getElementById("listen"), script = document.getElementById("script");
+    LISTEN.forEach(function(it, i){
+      ITEMS.push({id:it.id, kind:"listen", s:!!it.s});
+      var li = el("li", null, it.say + (it.s ? " (stretch)" : "") + " → " + it.ok[0]); script.appendChild(li);
+      var row = el("div", "lw" + (it.s ? " stretch" : ""));
+      var n = el("span", "n", (i + 1) + ".");
+      var sp = el("button", "spk", "🔊 Play"); sp.type = "button";
+      sp.addEventListener("click", function(){ speak(it.say); });
+      var inp = el("input"); inp.type = "text"; inp.autocomplete = "off"; inp.spellcheck = false;
+      inp.setAttribute("aria-label", "Answer " + (i + 1));
+      if (S.typed[it.id] != null) inp.value = S.typed[it.id];
+      var chk = el("button", "btn", "Check"); chk.type = "button";
+      var hint = el("div", "hint", (it.s ? "Stretch · " : "") + it.hint);
+      var fb = el("div", "fb");
+      function run(){
+        S.typed[it.id] = inp.value;
+        var r = judge(it, inp.value);
+        inp.classList.remove("ok", "no"); fb.classList.remove("show"); fb.innerHTML = "";
+        if (!r) { S.checked[it.id] = null; save(); update(); return; }
+        S.checked[it.id] = r.ok; save();
+        inp.classList.add(r.ok ? "ok" : "no");
+        if (r.ok) { fb.appendChild(el("span", "good", "Correct. ")); fb.appendChild(document.createTextNode("You heard: “" + it.say + "”")); }
+        else { fb.appendChild(el("span", "bad", "Not quite. ")); fb.appendChild(document.createTextNode((r.msg ? r.msg + " " : "") + "Answer: " + it.ok[0] + ". You heard: “" + it.say + "”")); }
+        fb.classList.add("show");
+        update();
+      }
+      chk.addEventListener("click", run);
+      inp.addEventListener("keydown", function(e){ if (e.key === "Enter") run(); });
+      inp.addEventListener("input", function(){ S.typed[it.id] = inp.value; save(); });
+      row.appendChild(n); row.appendChild(sp); row.appendChild(inp); row.appendChild(chk);
+      row.appendChild(hint); row.appendChild(fb);
+      box.appendChild(row);
+      if (S.checked[it.id] != null && inp.value) run();
+    });
+  })();
+
+  /* ---------- SEE IT, SAY IT (self-marked) ---------- */
+  function renderCards(boxId, list, prefix, selfMark){
+    var box = document.getElementById(boxId);
+    list.forEach(function(c, i){
+      var id = prefix + i;
+      if (selfMark) ITEMS.push({id:id, kind:"self", s:false});
+      var d = el("div", "sc");
+      d.appendChild(el("span", "fig", c.fig));
+      d.appendChild(el("span", "ctx", c.ctx));
+      d.appendChild(el("span", "said", c.said));
+      var ctl = el("div", "ctl");
+      var r = el("button", "btn", "Reveal"); r.type = "button";
+      var sp = el("button", "spk", "🔊"); sp.type = "button";
+      ctl.appendChild(r); ctl.appendChild(sp);
+      var g, nb;
+      if (selfMark) {
+        g = el("button", "btn", "✓ Got it"); g.type = "button";
+        nb = el("button", "btn", "Not yet"); nb.type = "button";
+        ctl.appendChild(g); ctl.appendChild(nb);
+      }
+      d.appendChild(ctl);
+      function paint(){
+        d.classList.toggle("show", !!S.show[id]);
+        d.classList.toggle("got", S.self[id] === true);
+        d.classList.toggle("notyet", S.self[id] === false);
+      }
+      r.addEventListener("click", function(){ S.show[id] = !S.show[id]; save(); paint(); });
+      sp.addEventListener("click", function(){ speak(c.said); });
+      if (selfMark) {
+        g.addEventListener("click", function(){ S.self[id] = true; S.show[id] = true; save(); paint(); update(); });
+        nb.addEventListener("click", function(){ S.self[id] = false; S.show[id] = true; save(); paint(); update(); });
+      }
+      paint();
+      box.appendChild(d);
+    });
+  }
+  renderCards("say", SAY, "say", true);
+  renderCards("head", HEAD, "head", false);
+
+  /* ---------- MULTIPLE CHOICE ---------- */
+  function renderMCQ(boxId, list){
+    var box = document.getElementById(boxId);
+    list.forEach(function(it){
+      ITEMS.push({id:it.id, kind:"mcq", a:it.a, s:!!it.s});
+      var row = el("div", "row" + (it.s ? " stretch" : ""));
+      var q = el("div", "q");
+      if (it.s) q.appendChild(el("span", "stag", "Stretch"));
+      q.appendChild(document.createTextNode(it.q));
+      var od = el("div", "opts");
+      it.opts.forEach(function(o, i){
+        var b = el("button", "opt", o); b.type = "button";
+        b.addEventListener("click", function(){ S.ans[it.id] = i; save(); paint(); update(); });
+        od.appendChild(b);
+      });
+      function paint(){
+        Array.prototype.forEach.call(od.children, function(b, i){
+          b.classList.remove("ok", "no");
+          if (S.ans[it.id] === i) b.classList.add(i === it.a ? "ok" : "no");
+        });
+      }
+      paint();
+      row.appendChild(q); row.appendChild(od); box.appendChild(row);
+    });
+  }
+  renderMCQ("fix", FIX);
+  renderMCQ("conv", CONV);
+
+  /* ---------- SCORE ---------- */
+  function update(){
+    var score = 0, total = 0;
+    ITEMS.forEach(function(it){
+      if (it.s && !S.stretch) return;
+      total++;
+      if (it.kind === "listen" && S.checked[it.id] === true) score++;
+      else if (it.kind === "self" && S.self[it.id] === true) score++;
+      else if (it.kind === "mcq" && S.ans[it.id] === it.a) score++;
+    });
+    document.getElementById("score").textContent = score;
+    document.getElementById("total").textContent = total;
+  }
+
+  var tog = document.getElementById("stretchToggle");
+  function applyStretch(){ document.body.classList.toggle("stretch-on", !!S.stretch); tog.checked = !!S.stretch; }
+  tog.addEventListener("change", function(){ S.stretch = tog.checked; save(); applyStretch(); update(); });
+  document.getElementById("reset").addEventListener("click", function(){
+    if (!window.confirm("Clear all answers on this page?")) return;
+    try { localStorage.removeItem(KEY); } catch(e) {}
+    location.reload();
+  });
+
+  applyStretch();
+  update();
+})();
+</script>
+</body>
+</html>
