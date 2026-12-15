@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Be, have, make, do: present and past simple (B1)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,600&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#f7f2e8;--paper:#fffdf8;--navy:#1e2a45;--rust:#b4532a;--teal:#2a7a76;--ink:#2b2b2b;--muted:#6b6658;--line:#e3dccb;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.6 Lora,Georgia,serif}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-style:italic;color:var(--navy);font-weight:600;line-height:1.2}
+h1{font-size:2.1rem;margin:.2em 0}h2{font-size:1.5rem;margin:0 0 .3em}h3{font-size:1.12rem;margin:1em 0 .4em}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px 80px}
+header.top{padding:34px 0 6px}
+.kicker{font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:var(--rust)}
+.lead{color:var(--muted);margin-top:.2em}
+.bar{position:sticky;top:0;z-index:10;background:var(--navy);color:#fff}
+.bar .in{max-width:880px;margin:0 auto;padding:10px 20px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;font-size:.95rem}
+.bar b{font-size:1.1rem}.bar label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.bar .right{margin-left:auto}
+.bar button{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:6px;padding:4px 10px;font:inherit;font-size:.88rem;cursor:pointer}
+section.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:22px 24px;margin:20px 0}
+.badge{display:inline-block;font-size:.78rem;background:var(--teal);color:#fff;border-radius:999px;padding:2px 11px;margin-bottom:8px}
+.intro{color:var(--muted);margin-top:0}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:9px 0}
+.row .q{flex:1 1 260px}
+.opts{display:flex;gap:6px;flex-wrap:wrap}
+.opt,.btn{font:inherit;font-size:.92rem;background:#fff;border:1px solid var(--line);border-radius:6px;padding:4px 11px;cursor:pointer;color:var(--ink)}
+.opt:hover,.btn:hover{border-color:var(--teal)}
+.btn.main{background:var(--teal);border-color:var(--teal);color:#fff}
+.opt.ok{background:var(--teal);border-color:var(--teal);color:#fff}
+.opt.no{background:var(--rust);border-color:var(--rust);color:#fff}
+.fbk{flex-basis:100%;font-size:.88rem;color:var(--muted);display:none;padding-left:2px}
+.fbk.show{display:block}
+.rule{background:#eef5f4;border:1px solid #cfe3e1;border-radius:10px;padding:12px 16px;margin:12px 0}
+.trap{background:#fbefe8;border:1px solid #efd3c4;border-radius:10px;padding:12px 16px;margin:12px 0}
+.trap strong,.rule strong{color:var(--navy)}
+.stretch{display:none}body.stretch-on .stretch{display:block}body.stretch-on .row.stretch{display:flex}
+.stag{font-size:.72rem;background:var(--rust);color:#fff;border-radius:4px;padding:1px 6px;margin-right:6px}
+.fr{font-size:.72rem;background:var(--navy);color:#fff;border-radius:4px;padding:1px 6px;margin-left:6px}
+.small{font-size:.88rem;color:var(--muted)}
+.drawbox{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.drawcard{min-width:280px;min-height:110px;display:flex;flex-direction:column;justify-content:center;align-items:center;background:#fff;border:2px solid var(--navy);border-radius:12px;padding:12px 18px;text-align:center;gap:4px}
+.drawcard .big{font-family:Fraunces,Georgia,serif;font-style:italic;font-size:1.45rem;color:var(--navy)}
+.drawcard .tag{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--rust)}
+.drawcard .ans{color:var(--teal);font-weight:600;visibility:hidden}
+.drawcard.show .ans{visibility:visible}
+.ctl{display:flex;gap:6px;flex-wrap:wrap}
+details.teacher{margin-top:26px;background:#fff;border:2px dashed var(--rust);border-radius:10px;padding:12px 18px}
+details.teacher summary{cursor:pointer;font-weight:600;color:var(--rust)}
+details.teacher li{margin:4px 0}
+.noshare{display:inline-block;background:var(--rust);color:#fff;font-size:.75rem;border-radius:4px;padding:1px 8px;margin-left:8px}
+footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:30px}
+table.cj{width:100%;border-collapse:collapse;font-size:.95rem;background:#fff}
+table.cj th{font-family:Fraunces,Georgia,serif;font-style:italic;color:#fff;background:var(--navy);padding:7px 10px;text-align:left;font-size:1.05rem}
+table.cj td{padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+table.cj td.who{font-weight:600;color:var(--navy);white-space:nowrap}
+table.cj tr.hs td{background:#fbefe8}
+table.cj tr.hs b{color:var(--rust)}
+table.cj tr.qq td{font-size:.88rem;color:var(--teal);font-style:italic}
+table.cj td b{color:var(--rust)}
+.tblwrap{overflow-x:auto}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.grid2 .rule,.grid2 .trap{margin:0;font-size:.95rem}
+@media(max-width:640px){.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="in">
+  <span>Score <b id="score">0</b> / <span id="total">0</span></span>
+  <label><input type="checkbox" id="stretchToggle"> Stretch</label>
+  <span class="right"><button id="reset" type="button">Reset page</button></span>
+</div></div>
+<div class="wrap">
+<header class="top">
+  <div class="kicker">Grammar · B1 · Present simple and past simple</div>
+  <h1>Be, have, make, do</h1>
+  <p class="lead">The four verbs you use most. Learn the tables, then practise them fast.</p>
+</header>
+
+<section class="card">
+  <span class="badge">1 · The tables · 10 min</span>
+  <h2>Present simple</h2>
+  <div class="tblwrap"><table class="cj">
+    <thead><tr><th></th><th>be</th><th>have</th><th>make</th><th>do</th></tr></thead>
+    <tbody>
+      <tr><td class="who">I</td><td>am · 'm not</td><td>have · don't have</td><td>make · don't make</td><td>do · don't do</td></tr>
+      <tr><td class="who">you / we / they</td><td>are · aren't</td><td>have · don't have</td><td>make · don't make</td><td>do · don't do</td></tr>
+      <tr class="hs"><td class="who">he / she / it</td><td><b>is</b> · <b>isn't</b></td><td><b>has</b> · <b>doesn't</b> have</td><td>make<b>s</b> · <b>doesn't</b> make</td><td><b>does</b> · <b>doesn't</b> do</td></tr>
+      <tr class="qq"><td class="who">Question</td><td>Am I…? Is she…? Are they…?</td><td>Do you have…? Does she have…?</td><td>Do you make…? Does he make…?</td><td>Do you do…? Does she do…?</td></tr>
+    </tbody>
+  </table></div>
+  <h2 style="margin-top:22px">Past simple</h2>
+  <div class="tblwrap"><table class="cj">
+    <thead><tr><th></th><th>be</th><th>have</th><th>make</th><th>do</th></tr></thead>
+    <tbody>
+      <tr><td class="who">I / he / she / it</td><td><b>was</b> · <b>wasn't</b></td><td rowspan="2">had · didn't have</td><td rowspan="2">made · didn't make</td><td rowspan="2">did · didn't do</td></tr>
+      <tr><td class="who">you / we / they</td><td><b>were</b> · <b>weren't</b></td></tr>
+      <tr class="qq"><td class="who">Question</td><td>Was she…? Were you…?</td><td>Did you have…?</td><td>Did you make…?</td><td>Did you do…?</td></tr>
+    </tbody>
+  </table></div>
+  <div class="grid2">
+    <div class="rule"><strong>Rule 1 · he / she / it</strong><br>In the present, the he / she / it form changes: <em>is, has, makes, does</em>. In the past, <em>have, make</em> and <em>do</em> are the same for everyone.</div>
+    <div class="trap"><strong>Rule 2 · <em>be</em> is different</strong><br><em>be</em> never uses do / did. <em>She isn't. Were you…?</em> Never <s>she doesn't is</s> or <s>did you were</s>.</div>
+    <div class="trap"><strong>Rule 3 · after doesn't / didn't</strong><br>Use the base form: <em>she doesn't <u>have</u></em>, <em>I didn't <u>make</u></em>. Never <s>doesn't has</s> or <s>didn't made</s>.</div>
+    <div class="rule"><strong>Pronunciation</strong><br><em>does</em> = /dʌz/ (like "buzz") · <em>says</em> = /sez/ · <em>made</em> rhymes with "paid".</div>
+  </div>
+</section>
+
+<section class="card">
+  <span class="badge">2 · Present simple · 8 min</span>
+  <h2>Now: choose the right form</h2>
+  <div id="pres"></div>
+</section>
+
+<section class="card">
+  <span class="badge">3 · Past simple · 8 min</span>
+  <h2>Then: choose the right form</h2>
+  <div id="past"></div>
+</section>
+
+<section class="card">
+  <span class="badge">4 · Fix it · 5 min</span>
+  <h2>What's the correct sentence?</h2>
+  <div id="fix"></div>
+</section>
+
+<section class="card">
+  <span class="badge">5 · Speed round · 10 min</span>
+  <h2>Say it fast</h2>
+  <p class="intro">Draw a prompt. Say the full sentence in 5 seconds, then reveal. Be honest!</p>
+  <div class="drawbox">
+    <div class="drawcard" id="spd"><span class="tag" id="spdTag">ready?</span><span class="big" id="spdQ">Draw a prompt</span><span class="ans" id="spdA">—</span></div>
+    <div class="ctl" style="flex-direction:column">
+      <button class="btn main" type="button" id="spdNew">Draw a prompt</button>
+      <button class="btn" type="button" id="spdShow">Reveal</button>
+      <div class="ctl"><button class="btn" type="button" id="spdGot">✓ Got it</button><button class="btn" type="button" id="spdMiss">Not yet</button></div>
+      <span class="small" id="spdCount"></span>
+    </div>
+  </div>
+  <p class="small">+ = positive · − = negative · ? = question</p>
+
+  <details class="teacher">
+    <summary>Teacher key <span class="noshare">Don't screen-share</span></summary>
+    <ul>
+      <li><strong>Present:</strong> am · has · are · does · doesn't · Do · makes · Does · are · don't · Is · don't · Stretch: has · Does</li>
+      <li><strong>Past:</strong> was · were · had · made · did · didn't · Did · wasn't · do · Were · Stretch: made · done</li>
+      <li><strong>Fix it:</strong> She doesn't have a car · I didn't make a mistake · He has a meeting · Were you at work? · They don't do overtime · We were late</li>
+    </ul>
+  </details>
+</section>
+<footer>Be · have · make · do · present and past simple</footer>
+</div>
+<script>window.PAGE_KEY = "be-have-make-do-v1";
+(function(){
+  var KEY = window.PAGE_KEY;
+  var S = {ans:{}, stretch:false, self:{}};
+  try { var raw = localStorage.getItem(KEY); if (raw) { var p = JSON.parse(raw); if (p && typeof p === "object") { for (var k in p) S[k] = p[k]; } } } catch(e) {}
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} }
+  function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  var ITEMS = [];
+  window.QZ = {el:el, S:S, save:save, update:function(){ update(); }};
+  // items: correct answer listed first in data; rotate so position varies
+  window.QZ.mcq = function(boxId, list){
+    var box = document.getElementById(boxId);
+    list.forEach(function(it, i){
+      var n = it.opts.length, shift = (((i * 37 + 11) * 13) % 17) % n, opts = it.opts.slice(shift).concat(it.opts.slice(0, shift));
+      var a = (n - shift) % n;
+      ITEMS.push({id:it.id, a:a, s:!!it.s});
+      var row = el("div", "row" + (it.s ? " stretch" : ""));
+      var q = el("div", "q");
+      if (it.s) q.appendChild(el("span", "stag", "Stretch"));
+      q.appendChild(document.createTextNode(it.q));
+      if (it.fr) q.appendChild(el("span", "fr", "French trap"));
+      var od = el("div", "opts");
+      var fb = el("div", "fbk", it.why || "");
+      opts.forEach(function(o, j){
+        var b = el("button", "opt", o); b.type = "button";
+        b.addEventListener("click", function(){ S.ans[it.id] = j; save(); paint(); update(); });
+        od.appendChild(b);
+      });
+      function paint(){
+        Array.prototype.forEach.call(od.children, function(b, j){
+          b.classList.remove("ok", "no");
+          if (S.ans[it.id] === j) b.classList.add(j === a ? "ok" : "no");
+        });
+        fb.classList.toggle("show", S.ans[it.id] != null && !!it.why);
+      }
+      paint();
+      row.appendChild(q); row.appendChild(od); row.appendChild(fb); box.appendChild(row);
+    });
+  };
+  function update(){
+    var score = 0, total = 0;
+    ITEMS.forEach(function(it){ if (it.s && !S.stretch) return; total++; if (S.ans[it.id] === it.a) score++; });
+    var g = S.self.got || 0, t = (S.self.got || 0) + (S.self.miss || 0);
+    score += g; total += t;
+    document.getElementById("score").textContent = score;
+    document.getElementById("total").textContent = total;
+  }
+  var tog = document.getElementById("stretchToggle");
+  function applyStretch(){ document.body.classList.toggle("stretch-on", !!S.stretch); tog.checked = !!S.stretch; }
+  tog.addEventListener("change", function(){ S.stretch = tog.checked; save(); applyStretch(); update(); });
+  document.getElementById("reset").addEventListener("click", function(){
+    if (!window.confirm("Clear all answers on this page?")) return;
+    try { localStorage.removeItem(KEY); } catch(e) {}
+    location.reload();
+  });
+  window.QZ.start = function(){ applyStretch(); update(); };
+})();
+QZ.mcq("pres", [
+  {id:"p1", q:"I ___ an HR adviser.", opts:["am","is","are"]},
+  {id:"p2", q:"She ___ two children.", opts:["has","have","haves"], why:"he / she / it → has"},
+  {id:"p3", q:"They ___ in a meeting right now.", opts:["are","is","be"]},
+  {id:"p4", q:"He ___ his homework every week.", opts:["does","do","dos"], why:"he / she / it → does /dʌz/"},
+  {id:"p5", q:"My manager ___ have time today.", opts:["doesn't","don't","isn't"], why:"my manager = he / she → doesn't + have"},
+  {id:"p6", q:"___ you have a contract?", opts:["Do","Are","Does"]},
+  {id:"p7", q:"It ___ a big difference.", opts:["makes","make","is make"]},
+  {id:"p8", q:"___ she do the payroll?", opts:["Does","Do","Is"]},
+  {id:"p9", q:"The rules ___ clear.", opts:["are","is","be"], why:"the rules = they → are"},
+  {id:"p10", q:"I ___ make decisions alone.", opts:["don't","doesn't","am not"]},
+  {id:"p11", q:"___ he at work today?", opts:["Is","Does","Do"], why:"be makes its own question: Is he…?"},
+  {id:"p12", q:"We ___ have a union representative.", opts:["don't","doesn't","aren't"]},
+  {id:"p13", q:"The company ___ a new wellbeing policy.", opts:["has","have","is having"], s:true, why:"the company = it → has"},
+  {id:"p14", q:"___ everyone have a copy?", opts:["Does","Do","Are"], s:true, why:"everyone is singular → Does everyone…?"}
+]);
+QZ.mcq("past", [
+  {id:"q1", q:"I ___ at the office yesterday.", opts:["was","were","am"]},
+  {id:"q2", q:"They ___ very happy with the decision.", opts:["were","was","did"]},
+  {id:"q3", q:"She ___ a meeting at 9 a.m.", opts:["had","has","haved"]},
+  {id:"q4", q:"We ___ a mistake in the report.", opts:["made","maked","make"]},
+  {id:"q5", q:"He ___ the training last month.", opts:["did","done","does"]},
+  {id:"q6", q:"I ___ have time to call you.", opts:["didn't","wasn't","don't"]},
+  {id:"q7", q:"___ you make the decision alone?", opts:["Did","Were","Do"]},
+  {id:"q8", q:"The meeting ___ long.", opts:["wasn't","didn't","weren't"], why:"be → wasn't (never didn't be)"},
+  {id:"q9", q:"She didn't ___ her homework.", opts:["do","did","done"], why:"after didn't → base form"},
+  {id:"q10", q:"___ they at the conference?", opts:["Were","Did","Was"]},
+  {id:"q11", q:"She has ___ a complaint. (present perfect)", opts:["made","make","maked"], s:true},
+  {id:"q12", q:"Have you ___ the training? (present perfect)", opts:["done","did","do"], s:true}
+]);
+QZ.mcq("fix", [
+  {id:"f1", q:"She don't have a car.", opts:["She doesn't have a car.","She doesn't has a car.","She not have a car."]},
+  {id:"f2", q:"I didn't made a mistake.", opts:["I didn't make a mistake.","I didn't made a mistake.","I not made a mistake."]},
+  {id:"f3", q:"He haves a meeting.", opts:["He has a meeting.","He have a meeting.","He is have a meeting."]},
+  {id:"f4", q:"Did you was at work?", opts:["Were you at work?","Did you were at work?","Was you at work?"]},
+  {id:"f5", q:"They doesn't do overtime.", opts:["They don't do overtime.","They doesn't overtime.","They not do overtime."]},
+  {id:"f6", q:"We was late.", opts:["We were late.","We did late.","We wasn't late."]}
+]);
+(function(){
+  var SUBJ = [["I","i"],["you","pl"],["he","s3"],["she","s3"],["we","pl"],["they","pl"],["my manager","s3"],["the employees","pl"]];
+  var VERB = {be:"at work", have:"a meeting", make:"decisions", do:"overtime"};
+  var VN = ["be","have","make","do"], TN = ["present","past"], FN = ["+","−","?"];
+  var P3 = {have:"has", make:"makes", "do":"does"}, PAST = {have:"had", make:"made", "do":"did"};
+  function cap(s){ return s.charAt(0).toUpperCase() + s.slice(1); }
+  function conj(sb, t, v, tense, f){
+    var o = VERB[v];
+    if (v === "be") {
+      var pos = tense === "present" ? (t === "i" ? "am" : t === "s3" ? "is" : "are") : ((t === "pl") ? "were" : "was");
+      var neg = {am:"'m not", is:"isn't", are:"aren't", was:"wasn't", were:"weren't"}[pos];
+      if (f === "+") return cap(sb) + " " + pos + " " + o + ".";
+      if (f === "−") return pos === "am" ? "I'm not " + o + "." : cap(sb) + " " + neg + " " + o + ".";
+      return cap(pos) + " " + sb + " " + o + "?";
+    }
+    if (tense === "present") {
+      if (f === "+") return cap(sb) + " " + (t === "s3" ? P3[v] : v) + " " + o + ".";
+      if (f === "−") return cap(sb) + " " + (t === "s3" ? "doesn't " : "don't ") + v + " " + o + ".";
+      return (t === "s3" ? "Does " : "Do ") + sb + " " + v + " " + o + "?";
+    }
+    if (f === "+") return cap(sb) + " " + PAST[v] + " " + o + ".";
+    if (f === "−") return cap(sb) + " didn't " + v + " " + o + ".";
+    return "Did " + sb + " " + v + " " + o + "?";
+  }
+  function pick(a){ return a[Math.floor(Math.random() * a.length)]; }
+  var card = document.getElementById("spd"), S = QZ.S;
+  function count(){ document.getElementById("spdCount").textContent = (S.self.got || 0) + " got it · " + (S.self.miss || 0) + " not yet"; }
+  var answered = true;
+  document.getElementById("spdNew").addEventListener("click", function(){
+    var s = pick(SUBJ), v = pick(VN), t = pick(TN), f = pick(FN);
+    document.getElementById("spdTag").textContent = t + "  " + f;
+    document.getElementById("spdQ").textContent = s[0] + " · " + v + " · " + VERB[v];
+    document.getElementById("spdA").textContent = conj(s[0], s[1], v, t, f);
+    card.classList.remove("show"); answered = false;
+  });
+  document.getElementById("spdShow").addEventListener("click", function(){ card.classList.add("show"); });
+  function mark(k){ if (answered) return; answered = true; card.classList.add("show"); S.self[k] = (S.self[k] || 0) + 1; QZ.save(); count(); QZ.update(); }
+  document.getElementById("spdGot").addEventListener("click", function(){ mark("got"); });
+  document.getElementById("spdMiss").addEventListener("click", function(){ mark("miss"); });
+  count();
+})();
+QZ.start();
+</script>
+</body>
+</html>

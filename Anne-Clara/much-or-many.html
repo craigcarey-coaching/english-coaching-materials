@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How much? How many? Countable and uncountable nouns (B1)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,600&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#f7f2e8;--paper:#fffdf8;--navy:#1e2a45;--rust:#b4532a;--teal:#2a7a76;--ink:#2b2b2b;--muted:#6b6658;--line:#e3dccb;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.6 Lora,Georgia,serif}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-style:italic;color:var(--navy);font-weight:600;line-height:1.2}
+h1{font-size:2.1rem;margin:.2em 0}h2{font-size:1.5rem;margin:0 0 .3em}h3{font-size:1.12rem;margin:1em 0 .4em}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px 80px}
+header.top{padding:34px 0 6px}
+.kicker{font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:var(--rust)}
+.lead{color:var(--muted);margin-top:.2em}
+.bar{position:sticky;top:0;z-index:10;background:var(--navy);color:#fff}
+.bar .in{max-width:880px;margin:0 auto;padding:10px 20px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;font-size:.95rem}
+.bar b{font-size:1.1rem}.bar label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.bar .right{margin-left:auto}
+.bar button{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:6px;padding:4px 10px;font:inherit;font-size:.88rem;cursor:pointer}
+section.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:22px 24px;margin:20px 0}
+.badge{display:inline-block;font-size:.78rem;background:var(--teal);color:#fff;border-radius:999px;padding:2px 11px;margin-bottom:8px}
+.intro{color:var(--muted);margin-top:0}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:9px 0}
+.row .q{flex:1 1 260px}
+.opts{display:flex;gap:6px;flex-wrap:wrap}
+.opt,.btn{font:inherit;font-size:.92rem;background:#fff;border:1px solid var(--line);border-radius:6px;padding:4px 11px;cursor:pointer;color:var(--ink)}
+.opt:hover,.btn:hover{border-color:var(--teal)}
+.btn.main{background:var(--teal);border-color:var(--teal);color:#fff}
+.opt.ok{background:var(--teal);border-color:var(--teal);color:#fff}
+.opt.no{background:var(--rust);border-color:var(--rust);color:#fff}
+.fbk{flex-basis:100%;font-size:.88rem;color:var(--muted);display:none;padding-left:2px}
+.fbk.show{display:block}
+.rule{background:#eef5f4;border:1px solid #cfe3e1;border-radius:10px;padding:12px 16px;margin:12px 0}
+.trap{background:#fbefe8;border:1px solid #efd3c4;border-radius:10px;padding:12px 16px;margin:12px 0}
+.trap strong,.rule strong{color:var(--navy)}
+.stretch{display:none}body.stretch-on .stretch{display:block}body.stretch-on .row.stretch{display:flex}
+.stag{font-size:.72rem;background:var(--rust);color:#fff;border-radius:4px;padding:1px 6px;margin-right:6px}
+.fr{font-size:.72rem;background:var(--navy);color:#fff;border-radius:4px;padding:1px 6px;margin-left:6px}
+.small{font-size:.88rem;color:var(--muted)}
+.drawbox{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.drawcard{min-width:280px;min-height:110px;display:flex;flex-direction:column;justify-content:center;align-items:center;background:#fff;border:2px solid var(--navy);border-radius:12px;padding:12px 18px;text-align:center;gap:4px}
+.drawcard .big{font-family:Fraunces,Georgia,serif;font-style:italic;font-size:1.45rem;color:var(--navy)}
+.drawcard .tag{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--rust)}
+.drawcard .ans{color:var(--teal);font-weight:600;visibility:hidden}
+.drawcard.show .ans{visibility:visible}
+.ctl{display:flex;gap:6px;flex-wrap:wrap}
+details.teacher{margin-top:26px;background:#fff;border:2px dashed var(--rust);border-radius:10px;padding:12px 18px}
+details.teacher summary{cursor:pointer;font-weight:600;color:var(--rust)}
+details.teacher li{margin:4px 0}
+.noshare{display:inline-block;background:var(--rust);color:#fff;font-size:.75rem;border-radius:4px;padding:1px 8px;margin-left:8px}
+footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:30px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.grid2 .rule{margin:0;font-size:.95rem}
+.rule b{color:var(--teal)}
+@media(max-width:640px){.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="in">
+  <span>Score <b id="score">0</b> / <span id="total">0</span></span>
+  <label><input type="checkbox" id="stretchToggle"> Stretch</label>
+  <span class="right"><button id="reset" type="button">Reset page</button></span>
+</div></div>
+<div class="wrap">
+<header class="top">
+  <div class="kicker">Grammar · B1 · Countable and uncountable</div>
+  <h1>How much? How many?</h1>
+  <p class="lead">Can you count it? That one question decides <em>much</em> or <em>many</em>, <em>a</em> or no <em>a</em>, and whether you add an -s.</p>
+</header>
+
+<section class="card">
+  <span class="badge">1 · Sort · 6 min</span>
+  <h2>Can you count it?</h2>
+  <p class="intro">Imagine putting a number in front of it: <em>three meetings</em> ✓ · <em>three informations</em> ✗. Choose for each word.</p>
+  <div id="sort"></div>
+  <div class="grid2">
+    <div class="rule"><strong>Countable</strong> (you can count it)<br>a meeting · two meetings<br><b>How many</b> meetings? · not <b>many</b> meetings</div>
+    <div class="rule"><strong>Uncountable</strong> (no -s, no <em>a</em>)<br>information · some information<br><b>How much</b> information? · not <b>much</b> information</div>
+  </div>
+  <div class="trap"><strong>French trap:</strong> <em>des informations, des conseils, des meubles</em> are plural in French, but in English <em>information, advice, furniture, feedback, equipment</em> are uncountable. To count them, say <em>a piece of advice</em>, <em>two pieces of information</em>. And <em>news</em> is singular: <em>the news <u>is</u> good</em>.</div>
+</section>
+
+<section class="card">
+  <span class="badge">2 · Choose · 6 min</span>
+  <h2>Much or many?</h2>
+  <div id="mm"></div>
+  <p class="small">Tip: in positive sentences, English usually says <em>a lot of</em> for both: <em>We have a lot of meetings / a lot of work.</em></p>
+</section>
+
+<section class="card">
+  <span class="badge">3 · Fix the French · 5 min</span>
+  <h2>Which sentence is correct?</h2>
+  <div id="fix"></div>
+</section>
+
+<section class="card">
+  <span class="badge">4 · Game · 10 min</span>
+  <h2>Guess, then ask</h2>
+  <p class="intro">Draw a card. <strong>1.</strong> Make the question with <em>How much</em> or <em>How many</em>. <strong>2.</strong> Guess your teacher's answer. <strong>3.</strong> Ask! If your guess is close, you win the point. Then swap: your teacher asks you.</p>
+  <div class="drawbox">
+    <div class="drawcard" id="gm"><span class="tag">your teacher</span><span class="big" id="gmQ">Draw a card</span><span class="ans" id="gmA">—</span></div>
+    <div class="ctl" style="flex-direction:column">
+      <button class="btn main" type="button" id="gmNew">Draw a card</button>
+      <button class="btn" type="button" id="gmShow">Check my question</button>
+      <div class="ctl"><button class="btn" type="button" id="gmMe">+1 me</button><button class="btn" type="button" id="gmYou">+1 teacher</button></div>
+      <span class="small" id="gmScore">Me 0 · Teacher 0</span>
+    </div>
+  </div>
+
+  <details class="teacher">
+    <summary>Teacher key <span class="noshare">Don't screen-share</span></summary>
+    <ul>
+      <li><strong>Countable:</strong> meeting, employee, email, euro, chair, laptop, job, problem. <strong>Uncountable:</strong> information, advice, feedback, money, furniture, equipment, news, work</li>
+      <li><strong>Much / many:</strong> many · much · many · much · much · many · much · many · much · many · much · many · Stretch: a few · a little</li>
+      <li><strong>Fix it:</strong> some information · a piece of advice · the news is · new furniture · your feedback · How much money</li>
+    </ul>
+  </details>
+</section>
+<footer>Much or many · countable and uncountable nouns</footer>
+</div>
+<script>window.PAGE_KEY="much-many-v1";
+(function(){
+  var KEY = window.PAGE_KEY;
+  var S = {ans:{}, stretch:false, self:{}};
+  try { var raw = localStorage.getItem(KEY); if (raw) { var p = JSON.parse(raw); if (p && typeof p === "object") { for (var k in p) S[k] = p[k]; } } } catch(e) {}
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} }
+  function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  var ITEMS = [];
+  window.QZ = {el:el, S:S, save:save, update:function(){ update(); }};
+  // items: correct answer listed first in data; rotate so position varies
+  window.QZ.mcq = function(boxId, list){
+    var box = document.getElementById(boxId);
+    list.forEach(function(it, i){
+      var n = it.opts.length, shift = (((i * 37 + 11) * 13) % 17) % n, opts = it.opts.slice(shift).concat(it.opts.slice(0, shift));
+      var a = (n - shift) % n;
+      ITEMS.push({id:it.id, a:a, s:!!it.s});
+      var row = el("div", "row" + (it.s ? " stretch" : ""));
+      var q = el("div", "q");
+      if (it.s) q.appendChild(el("span", "stag", "Stretch"));
+      q.appendChild(document.createTextNode(it.q));
+      if (it.fr) q.appendChild(el("span", "fr", "French trap"));
+      var od = el("div", "opts");
+      var fb = el("div", "fbk", it.why || "");
+      opts.forEach(function(o, j){
+        var b = el("button", "opt", o); b.type = "button";
+        b.addEventListener("click", function(){ S.ans[it.id] = j; save(); paint(); update(); });
+        od.appendChild(b);
+      });
+      function paint(){
+        Array.prototype.forEach.call(od.children, function(b, j){
+          b.classList.remove("ok", "no");
+          if (S.ans[it.id] === j) b.classList.add(j === a ? "ok" : "no");
+        });
+        fb.classList.toggle("show", S.ans[it.id] != null && !!it.why);
+      }
+      paint();
+      row.appendChild(q); row.appendChild(od); row.appendChild(fb); box.appendChild(row);
+    });
+  };
+  function update(){
+    var score = 0, total = 0;
+    ITEMS.forEach(function(it){ if (it.s && !S.stretch) return; total++; if (S.ans[it.id] === it.a) score++; });
+    var g = S.self.got || 0, t = (S.self.got || 0) + (S.self.miss || 0);
+    score += g; total += t;
+    document.getElementById("score").textContent = score;
+    document.getElementById("total").textContent = total;
+  }
+  var tog = document.getElementById("stretchToggle");
+  function applyStretch(){ document.body.classList.toggle("stretch-on", !!S.stretch); tog.checked = !!S.stretch; }
+  tog.addEventListener("change", function(){ S.stretch = tog.checked; save(); applyStretch(); update(); });
+  document.getElementById("reset").addEventListener("click", function(){
+    if (!window.confirm("Clear all answers on this page?")) return;
+    try { localStorage.removeItem(KEY); } catch(e) {}
+    location.reload();
+  });
+  window.QZ.start = function(){ applyStretch(); update(); };
+})();
+var C = ["countable","uncountable"], U = ["uncountable","countable"];
+QZ.mcq("sort", [
+  {id:"s1", q:"meeting", opts:C}, {id:"s2", q:"information", opts:U, fr:1, why:"Never informations."},
+  {id:"s3", q:"employee", opts:C}, {id:"s4", q:"advice", opts:U, fr:1, why:"a piece of advice, never an advice."},
+  {id:"s5", q:"email", opts:C}, {id:"s6", q:"feedback", opts:U, fr:1, why:"Never feedbacks."},
+  {id:"s7", q:"money", opts:U, why:"Count the euros, not the money."}, {id:"s8", q:"euro", opts:C},
+  {id:"s9", q:"furniture", opts:U, fr:1, why:"a chair, a desk, but furniture has no -s."}, {id:"s10", q:"chair", opts:C},
+  {id:"s11", q:"equipment", opts:U, fr:1}, {id:"s12", q:"laptop", opts:C},
+  {id:"s13", q:"news", opts:U, fr:1, why:"Ends in -s but it's singular: the news is…"}, {id:"s14", q:"job", opts:C},
+  {id:"s15", q:"work", opts:U, why:"work = uncountable; a job = countable."}, {id:"s16", q:"problem", opts:C}
+]);
+var M = ["many","much"], N = ["much","many"];
+QZ.mcq("mm", [
+  {id:"m1", q:"How ___ employees work here?", opts:M},
+  {id:"m2", q:"How ___ information do you need?", opts:N},
+  {id:"m3", q:"How ___ meetings do you have this week?", opts:M},
+  {id:"m4", q:"How ___ money is in the training budget?", opts:N},
+  {id:"m5", q:"How ___ time do you need?", opts:N},
+  {id:"m6", q:"How ___ days of holiday do you get?", opts:M},
+  {id:"m7", q:"How ___ feedback did you receive?", opts:N},
+  {id:"m8", q:"How ___ emails do you get a day?", opts:M},
+  {id:"m9", q:"How ___ coffee do you drink?", opts:N},
+  {id:"m10", q:"How ___ people came to the training?", opts:M, why:"people = plural of person → many"},
+  {id:"m11", q:"We don't have ___ time.", opts:N},
+  {id:"m12", q:"There aren't ___ problems.", opts:M},
+  {id:"m13", q:"I have ___ questions for you.", opts:["a few","a little"], s:true, why:"a few + countable"},
+  {id:"m14", q:"I need ___ help with this report.", opts:["a little","a few"], s:true, why:"a little + uncountable"}
+]);
+QZ.mcq("fix", [
+  {id:"f1", q:"Can you give me some informations?", opts:["Can you give me some information?","Can you give me an information?","Can you give me some informations?"]},
+  {id:"f2", q:"I have an advice for you.", opts:["I have a piece of advice for you.","I have an advice for you.","I have advices for you."]},
+  {id:"f3", q:"The news are good.", opts:["The news is good.","The news are good.","The new is good."]},
+  {id:"f4", q:"We bought new furnitures.", opts:["We bought new furniture.","We bought a new furniture.","We bought new furnitures."]},
+  {id:"f5", q:"Thanks for your feedbacks.", opts:["Thanks for your feedback.","Thanks for your feedbacks.","Thanks for a feedback."]},
+  {id:"f6", q:"How many money do you need?", opts:["How much money do you need?","How many moneys do you need?","How much moneys do you need?"]}
+]);
+(function(){
+  var CARDS = [
+    ["coffee · drink · a day","How much coffee do you drink a day?"],
+    ["languages · speak","How many languages do you speak?"],
+    ["sleep · need · a night","How much sleep do you need a night?"],
+    ["emails · get · a day","How many emails do you get a day?"],
+    ["countries · live in","How many countries have you lived in? (or: did you live in)"],
+    ["time · spend on your phone · a day","How much time do you spend on your phone a day?"],
+    ["money · spend on lunch","How much money do you spend on lunch?"],
+    ["books · read · a year","How many books do you read a year?"],
+    ["hours · work · a week","How many hours do you work a week?"],
+    ["sugar · take in your coffee","How much sugar do you take in your coffee?"],
+    ["students · teach","How many students do you teach?"],
+    ["homework · give me · this week","How much homework are you going to give me this week?"]
+  ];
+  var left = [], card = document.getElementById("gm"), me = 0, you = 0;
+  try { var g = JSON.parse(localStorage.getItem("much-many-game") || "null"); if (g) { me = g.me || 0; you = g.you || 0; } } catch(e) {}
+  function sc(){ document.getElementById("gmScore").textContent = "Me " + me + " · Teacher " + you; try { localStorage.setItem("much-many-game", JSON.stringify({me:me, you:you})); } catch(e) {} }
+  document.getElementById("gmNew").addEventListener("click", function(){
+    if (!left.length) left = CARDS.map(function(c, i){ return i; });
+    var c = CARDS[left.splice(Math.floor(Math.random() * left.length), 1)[0]];
+    document.getElementById("gmQ").textContent = c[0];
+    document.getElementById("gmA").textContent = c[1];
+    card.classList.remove("show");
+  });
+  document.getElementById("gmShow").addEventListener("click", function(){ card.classList.add("show"); });
+  document.getElementById("gmMe").addEventListener("click", function(){ me++; sc(); });
+  document.getElementById("gmYou").addEventListener("click", function(){ you++; sc(); });
+  sc();
+})();
+QZ.start();
+</script>
+</body>
+</html>
