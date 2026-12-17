@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Idiom flashcards</title>
+<meta name="claude:search" content="A flashcard deck of 60 English idioms for learners from B1 to C1, covering work and meetings, everyday conversation, money, time and effort, and Irish English. Each card flips to show a plain meaning, a natural example sentence and a speaking prompt to use the idiom. Learners filter by level and theme, shuffle, and move through cards with buttons, swipes or arrow keys. Warm cream and teal study-card style.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f5efe3,#132120);--ink:light-dark(#1f2b2a,#ece5d6);--muted:light-dark(#5a6863,#a7b4ad);--card:light-dark(#fffaf1,#1c2c2a);--teal:light-dark(#1d6b66,#6cc2b8);--tealbg:light-dark(#1d6b66,#0f3a37);--clay:light-dark(#b0543a,#e8916f);--sage:light-dark(#e1e9da,#243a33);--line:light-dark(#e3d8c4,#2f4541)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.serif{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.05}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--clay);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--tealbg);color:#f7f1e6;padding:28px 20px 30px}
+header div{max-width:760px;margin:0 auto}
+header h1{margin:0 0 8px;font-size:clamp(32px,6vw,46px)}
+header p{margin:0;max-width:60ch;opacity:.9}
+</style>
+<header><div>
+<h1>Idioms to use</h1>
+<p>Read the idiom, guess what it means, then flip the card. Say the example out loud, and answer the prompt using the idiom yourself.</p>
+</div></header>
+
+<style>
+main{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+.filters{display:grid;gap:10px;margin-bottom:18px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row span{font-size:14px;color:var(--muted);width:3.6em}
+.chip{min-height:44px;padding:8px 14px;border:1.5px solid var(--line);border-radius:999px;background:var(--card);font-size:15px}
+.chip[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:var(--bg);font-weight:600}
+</style>
+<main>
+<div class="filters">
+<div class="row" id="lvls"><span>Level</span></div>
+<div class="row" id="ths"><span>Theme</span></div>
+</div>
+
+<style>
+.stage{perspective:1400px}
+.card{display:block;width:100%;padding:0;border:0;background:none;text-align:left;border-radius:22px}
+.inner{display:grid;transition:transform .55s cubic-bezier(.3,.7,.2,1);transform-style:preserve-3d}
+.flipped .inner{transform:rotateY(180deg)}
+.face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:22px 24px 24px;min-height:360px;display:flex;flex-direction:column;box-shadow:0 10px 30px -18px rgba(20,40,38,.45)}
+.back{transform:rotateY(180deg)}
+.tags{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--muted)}
+.lv{font-weight:600;color:var(--clay);border:1.5px solid currentColor;border-radius:8px;padding:1px 8px}
+.front .idiom{flex:1;display:grid;place-items:center;text-align:center;font-size:clamp(32px,7vw,50px);color:var(--teal);padding:24px 4px}
+.hint{text-align:center;font-size:14px;color:var(--muted)}
+.back h2{font-size:24px;color:var(--teal);margin:14px 0 14px}
+.lab{font-size:13px;font-weight:600;color:var(--muted);margin:0 0 2px}
+.mean{font-size:18px;margin:0 0 16px}
+.ex{font-family:Fraunces,Georgia,serif;font-size:19px;line-height:1.4;margin:0 0 18px}
+.ex b{color:var(--clay);font-weight:600}
+.use{margin-top:auto;background:var(--sage);border-radius:14px;padding:14px 16px}
+.use p{margin:0}
+.empty{min-height:360px;display:grid;place-items:center;text-align:center;border:1.5px dashed var(--line);border-radius:22px;color:var(--muted);padding:24px}
+</style>
+<div class="stage" id="stage"></div>
+
+<style>
+.nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:18px}
+.nav button{min-height:48px;min-width:48px;padding:10px 18px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);font-weight:500}
+.nav button:disabled{opacity:.4;cursor:default}
+#count{font-size:15px;color:var(--muted);text-align:center}
+.tools{display:flex;justify-content:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+#shuf[aria-pressed=true]{background:var(--clay);border-color:var(--clay);color:var(--bg)}
+.keys{text-align:center;font-size:13px;color:var(--muted);margin-top:14px}
+</style>
+<div class="nav">
+<button id="prev" aria-label="Previous card">← Back</button>
+<div id="count" aria-live="polite"></div>
+<button id="next" aria-label="Next card">Next →</button>
+</div>
+<div class="tools nav"><button id="shuf" aria-pressed="false">Shuffle</button><button id="restart">Start again</button></div>
+<p class="keys">Keyboard: Space to flip, ← → to move. On a phone, tap to flip and swipe to move.</p>
+</main>
+
+<script>
+{
+const TH={w:"Work & meetings",e:"Everyday conversation",m:"Money, time & effort",i:"Irish English"};
+const RAW=`get the ball rolling|B1|w|to start an activity or a project|Let's *get the ball rolling* with a quick call on Monday.|What's one project you'd like to get the ball rolling on this year?
+on the same page|B1|w|agreeing about or understanding something in the same way|Before we meet the client, I want to make sure we're all *on the same page*.|When is it most important for your team to be on the same page?
+back to the drawing board|B1|w|to start again because a plan or idea didn't work|The client hated the design, so it's *back to the drawing board*.|Tell me about a time a plan failed and you had to go back to the drawing board.
+touch base|B1|w|to make brief contact with someone, usually to get an update|I'll *touch base* with you on Friday to see how it's going.|Who do you need to touch base with this week, and why?
+think outside the box|B1|w|to think creatively, in a new or unusual way|We need to *think outside the box* if we want to reach younger customers.|Describe a problem where someone had to think outside the box.
+a ballpark figure|B2|w|a rough estimate, not an exact number|I don't need the exact cost yet. Just give me *a ballpark figure*.|Give me a ballpark figure: how many emails do you get a day?
+drop the ball|B2|w|to make a mistake by forgetting or failing to do something you were responsible for|Sorry, I *dropped the ball* on that invoice. I'll send it today.|How do you apologise professionally when you've dropped the ball?
+the elephant in the room|B2|w|an obvious problem that nobody wants to talk about|The budget cuts were *the elephant in the room* during the whole meeting.|Is there an elephant in the room in your industry right now?
+get the green light|B2|w|to receive permission to start something|We finally *got the green light* to hire two new developers.|What would you start tomorrow if you got the green light?
+learn the ropes|B2|w|to learn how to do a job or how a place works|It took me about three months to *learn the ropes* at my new company.|How long did it take you to learn the ropes in your current job?
+keep someone in the loop|B2|w|to keep someone informed about what is happening|Please *keep me in the loop* if the deadline changes.|Who do you always keep in the loop at work, and why?
+read the room|B2|w|to understand how a group of people is feeling and adapt to it|He didn't *read the room* and started joking during a serious meeting.|Tell me about a time you had to read the room before speaking.
+move the goalposts|C1|w|to change the rules or targets after something has started, often unfairly|Every time we're close to finishing, the client *moves the goalposts*.|How would you respond politely to a manager who keeps moving the goalposts?
+open a can of worms|C1|w|to start something that will create many new, complicated problems|Changing the pay structure could *open a can of worms*.|What topic would open a can of worms if you raised it at work?
+play devil's advocate|C1|w|to argue the opposite side on purpose, to test an idea|Let me *play devil's advocate* for a moment: what if customers don't want this?|Play devil's advocate: argue against working from home.
+take something on board|C1|w|to listen to advice or criticism and accept it|Thanks for the feedback. I'll definitely *take it on board*.|What's a piece of feedback you've taken on board recently?
+under the weather|B1|e|slightly ill|I'm feeling a bit *under the weather*, so I'll stay home tonight.|What do you do when you're feeling under the weather?
+break the ice|B1|e|to make people feel relaxed when they first meet|He told a funny story to *break the ice*.|What's your favourite way to break the ice with new people?
+a piece of cake|B1|e|something very easy|The driving test was *a piece of cake*.|What's something that's a piece of cake for you but hard for other people?
+not my cup of tea|B1|e|not something I like or enjoy|Horror films are *not my cup of tea*.|Name something popular that's not your cup of tea.
+hit the sack|B1|e|to go to bed|I'm exhausted. I'm going to *hit the sack*.|What time do you usually hit the sack on a work night?
+hit it off|B2|e|to like each other immediately|We *hit it off* straight away and talked for hours.|Tell me about someone you hit it off with immediately.
+sit on the fence|B2|e|to avoid choosing a side in a discussion|You can't *sit on the fence* forever. Which option do you prefer?|Is there a topic where you prefer to sit on the fence? Why?
+beat around the bush|B2|e|to avoid saying something directly|Stop *beating around the bush* and tell me what happened.|In your culture, do people beat around the bush when they give bad news?
+let the cat out of the bag|B2|e|to reveal a secret, usually by accident|It was meant to be a surprise party, but my brother *let the cat out of the bag*.|Have you ever let the cat out of the bag by accident?
+once in a blue moon|B2|e|very rarely|I only eat fast food *once in a blue moon*.|What's something you do only once in a blue moon?
+a blessing in disguise|B2|e|something that seems bad at first but turns out to be good|Losing that job was *a blessing in disguise*. I found a much better one.|Can you think of something that turned out to be a blessing in disguise?
+the last straw|B2|e|the final problem in a series, which makes you lose patience|The noise was bad, but the 3 a.m. party was *the last straw*.|What would be the last straw for you with a neighbour?
+take something with a pinch of salt|C1|e|to not completely believe something you hear or read|I'd *take those online reviews with a pinch of salt*.|What kind of information do you take with a pinch of salt?
+get the wrong end of the stick|C1|e|to misunderstand a situation completely|I think you've *got the wrong end of the stick*. I wasn't criticising you.|Have you ever got the wrong end of the stick in a conversation in English?
+a storm in a teacup|C1|e|a lot of anger or worry about something unimportant|The argument about the office fridge was just *a storm in a teacup*.|Describe a recent storm in a teacup at work or in the news.
+bite your tongue|C1|e|to stop yourself from saying what you really think|I wanted to argue, but I *bit my tongue*.|When was the last time you had to bite your tongue?
+cost an arm and a leg|B1|m|to be very expensive|Rent in the city centre *costs an arm and a leg*.|What's something that costs an arm and a leg where you live?
+save for a rainy day|B1|m|to keep money for a future time when you might need it|I put a little aside every month to *save for a rainy day*.|Do you save for a rainy day? How?
+better late than never|B1|m|it's better to do something late than not at all|He finally replied to my email. *Better late than never!*|What have you started recently that was "better late than never"?
+time flies|B1|m|time passes very quickly|I can't believe it's December already. *Time flies!*|When does time fly for you?
+make ends meet|B2|m|to have just enough money to pay for what you need|With two part-time jobs, she just about *makes ends meet*.|What do people do to make ends meet when prices go up?
+go the extra mile|B2|m|to make more effort than is expected|Our best supplier always *goes the extra mile*.|Who in your life always goes the extra mile?
+cut corners|B2|m|to do something cheaply or quickly by skipping important steps|If we *cut corners* on safety, someone will get hurt.|In which jobs is it dangerous to cut corners?
+burn the midnight oil|B2|m|to work or study late into the night|I *burned the midnight oil* to finish the report.|When did you last burn the midnight oil, and why?
+in the nick of time|B2|m|just in time, at the last possible moment|We got to the gate *in the nick of time*.|Tell me about a time you arrived somewhere in the nick of time.
+bite off more than you can chew|B2|m|to take on more work than you can manage|I *bit off more than I could chew* when I agreed to three projects at once.|Have you ever bitten off more than you could chew?
+pull your weight|B2|m|to do your fair share of the work|Everyone on the team needs to *pull their weight*.|What happens in a team when someone doesn't pull their weight?
+tighten your belt|B2|m|to spend less money than before|After the price rises, we all had to *tighten our belts*.|Where would you tighten your belt first if you had to?
+on a shoestring|C1|m|with very little money|They started the company *on a shoestring* in a friend's garage.|Plan a weekend away on a shoestring. What would you do?
+foot the bill|C1|m|to pay for something, often something expensive|Who's going to *foot the bill* for the repairs?|Who should foot the bill for public transport: users or taxpayers?
+jump the gun|C1|m|to do something too soon, before the right time|Let's not *jump the gun*. We haven't signed the contract yet.|Have you ever jumped the gun on a decision?
+the bottom line|C1|m|the most important fact; also the final profit or loss of a business|*The bottom line* is that we can't afford it this year.|What's the bottom line for you when you choose a job?
+What's the craic?|B1|i|How are things? What's happening? In Ireland "craic" (said like "crack") means fun, news or chat.|Ah, Seán! *What's the craic?* I haven't seen you in ages.|Someone asks you "What's the craic?" Tell them your news.
+It'll be grand|B1|i|It will be fine, don't worry. In Ireland "grand" usually means "fine" or "OK", not "magnificent".|Don't stress about the interview. *It'll be grand.*|Reassure a nervous colleague with "It'll be grand" and one more sentence.
+bucketing down|B1|i|raining very heavily|Bring a coat, it's *bucketing down* out there.|Describe the weather today. Is it bucketing down?
+sound|B2|i|nice, kind or reliable (about a person); also "OK, great" as a reply|Your brother is *sound*. He helped me move house.|Who's the soundest person you know? Why?
+fair play to you|B2|i|well done; I respect that|You ran a marathon? *Fair play to you!*|Congratulate a friend on something they did, using "fair play to you".
+giving out|B2|i|complaining, or criticising someone angrily ("giving out to someone")|My mam was *giving out* to me for coming home late.|What do people in your country give out about most?
+your man / your one|B2|i|that man / that woman (when you don't say their name)|*Your man* at the counter gave me the wrong change.|Describe someone you saw today using "your man" or "your one".
+What's the story?|B2|i|a casual greeting: What's happening? What's going on?|*What's the story?* Are we still on for tonight?|Greet a friend with "What's the story?" and make a plan together.
+that's gas|B2|i|that's really funny|He fell asleep in the meeting? *That's gas.*|Tell a short funny story and react to it with "That's gas."
+Would you stop!|C1|i|a reaction to a compliment or surprising news, like "No way!" or "You're too kind!"|"You look great!" "Ah, *would you stop!* I'm wrecked."|React with "Would you stop!" to a compliment, then to some surprising gossip.
+away with the fairies|C1|i|daydreaming; not paying attention to what's happening|Sorry, I was *away with the fairies*. What did you say?|When are you most likely to be away with the fairies?
+doing the messages|C1|i|doing the grocery shopping|I'll call you back, I'm just *doing the messages*.|Who does the messages in your house, and how often?`;
+const D=RAW.split("\n").map((l,id)=>{const[t,lv,th,m,ex,p]=l.split("|");return{id,t,lv,th,m,ex,p}});
+const $=i=>document.getElementById(i);
+const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const bold=s=>esc(s).replace(/\*(.+?)\*/g,"<b>$1</b>");
+let S={lvl:"all",th:"all",shuf:false,order:null,i:0,f:false};
+
+function list(){
+  const base=S.shuf&&S.order?S.order.map(id=>D[id]):D;
+  return base.filter(c=>(S.lvl=="all"||c.lv==S.lvl)&&(S.th=="all"||c.th==S.th));
+}
+function chips(){
+  const lv=[["all","All"],["B1","B1"],["B2","B2"],["C1","C1"]];
+  const th=[["all","All"],...Object.entries(TH)];
+  $("lvls").innerHTML="<span>Level</span>"+lv.map(([k,n])=>`<button class="chip" data-k="lvl" data-v="${k}" aria-pressed="${S.lvl==k}">${n}</button>`).join("");
+  $("ths").innerHTML="<span>Theme</span>"+th.map(([k,n])=>`<button class="chip" data-k="th" data-v="${k}" aria-pressed="${S.th==k}">${esc(n)}</button>`).join("");
+}
+function render(){
+  chips();
+  const L=list();
+  if(S.i>=L.length)S.i=0;
+  $("shuf").setAttribute("aria-pressed",S.shuf);
+  if(!L.length){
+    $("stage").innerHTML=`<div class="empty">No idioms match these filters yet. Try another level or theme.</div>`;
+    $("count").textContent="0 cards";$("prev").disabled=$("next").disabled=true;save();return;
+  }
+  const c=L[S.i];
+  $("stage").innerHTML=`<button class="card${S.f?" flipped":""}" id="card" aria-label="Flashcard: ${esc(c.t)}. Press to ${S.f?"show the idiom":"show the meaning"}.">
+<div class="inner">
+<div class="face front"><div class="tags"><span class="lv">${c.lv}</span><span>${esc(TH[c.th])}</span></div>
+<div class="idiom serif">${esc(c.t)}</div><div class="hint">What do you think it means? Tap to flip.</div></div>
+<div class="face back"><div class="tags"><span class="lv">${c.lv}</span><span>${esc(TH[c.th])}</span></div>
+<h2>${esc(c.t)}</h2>
+<p class="lab">Meaning</p><p class="mean">${esc(c.m)}</p>
+<p class="lab">Example</p><p class="ex">${bold(c.ex)}</p>
+<div class="use"><p class="lab">Use it</p><p>${esc(c.p)}</p></div></div>
+</div></button>`;
+  $("count").textContent=`Card ${S.i+1} of ${L.length}`;
+  $("prev").disabled=S.i==0;$("next").disabled=S.i==L.length-1;
+  save();
+}
+function go(d){const n=list().length;const j=S.i+d;if(j<0||j>=n)return;S.i=j;S.f=false;render()}
+function flip(){S.f=!S.f;const c=$("card");if(!c)return;c.classList.toggle("flipped",S.f);c.setAttribute("aria-label",`Flashcard: ${list()[S.i].t}. Press to ${S.f?"show the idiom":"show the meaning"}.`)}
+function shuffleIds(){const a=D.map(c=>c.id);for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function save(){try{localStorage.setItem("roster_idioms_v1",JSON.stringify({lvl:S.lvl,th:S.th}))}catch(e){}}
+
+document.addEventListener("click",e=>{
+  const ch=e.target.closest(".chip");
+  if(ch){S[ch.dataset.k]=ch.dataset.v;S.i=0;S.f=false;render();return}
+  if(e.target.closest("#card")){flip();return}
+});
+$("prev").addEventListener("click",()=>go(-1));
+$("next").addEventListener("click",()=>go(1));
+$("shuf").addEventListener("click",()=>{S.shuf=!S.shuf;S.order=S.shuf?shuffleIds():null;S.i=0;S.f=false;render()});
+$("restart").addEventListener("click",()=>{if(S.shuf)S.order=shuffleIds();S.i=0;S.f=false;render()});
+document.addEventListener("keydown",e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey)return;
+  if(e.key=="ArrowRight"){go(1);e.preventDefault()}
+  else if(e.key=="ArrowLeft"){go(-1);e.preventDefault()}
+  else if((e.key==" "||e.key=="Enter")&&!(e.target.closest&&e.target.closest("button"))){flip();e.preventDefault()}
+});
+let sx=null,sy=0;
+$("stage").addEventListener("touchstart",e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+$("stage").addEventListener("touchend",e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5){e.preventDefault();go(dx<0?1:-1)}});
+
+function start(d){
+  try{const p=JSON.parse(localStorage.getItem("roster_idioms_v1")||"{}");if(p.lvl)S.lvl=p.lvl;if(p.th)S.th=p.th}catch(e){}
+  if(d&&d.lvl)S=Object.assign(S,d);
+  render();
+}
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>S);
+hot?.ready?hot.ready(start):start(hot?.data??{});
+}
+</script>
+</body>
+</html>
